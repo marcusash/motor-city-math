@@ -27,6 +27,46 @@ async function exportPdf(page, name) {
         await fs.rm(temporary,{force:true});
     }
 }
+async function verifyQuestionGrouping(page, name) {
+    const failures=await page.locator('.q-card,.question-card').evaluateAll(cards=>cards.flatMap(card=>{
+        const heading=card.querySelector(':scope > .question-heading');
+        const title=heading && heading.querySelector('h2');
+        const awards=heading && heading.querySelectorAll('.question-score');
+        if(!title || !awards || awards.length!==1)return ['Missing unique question identity/award'];
+        const titleBox=title.getBoundingClientRect(),awardBox=awards[0].getBoundingClientRect();
+        const errors=[];
+        if(Math.abs(titleBox.left-awardBox.left)>1 || awardBox.top-titleBox.bottom<3 ||
+            awardBox.top-titleBox.bottom>5)errors.push(title.textContent+' award is not directly below its title');
+        const layout=card.querySelector('.question-layout');
+        if(layout){
+            const work=layout.querySelector('.question-work'),assessment=layout.querySelector('.question-assessment');
+            const workLabel=work.firstElementChild,assessmentLabel=assessment.firstElementChild;
+            if(workLabel.tagName!=='H3' || assessmentLabel.textContent!=='Assessment'){
+                errors.push(title.textContent+' missing subordinate evidence/assessment labels');
+            } else {
+                const left=workLabel.getBoundingClientRect(),right=assessmentLabel.getBoundingClientRect();
+                if(innerWidth>=800 && !matchMedia('print').matches && Math.abs(left.top-right.top)>1){
+                    errors.push(title.textContent+' evidence and assessment labels do not align');
+                }
+                if((innerWidth<800 || matchMedia('print').matches) && left.top>=right.top){
+                    errors.push(title.textContent+' evidence must precede assessment in the stacked layout');
+                }
+            }
+            const worked=assessment.querySelector(':scope > .worked-solution');
+            if(worked){
+                const details=[...assessment.children].filter(el=>el.tagName==='DETAILS');
+                if(details.length!==2 || details[0].querySelector('summary').textContent!=='Detailed scoring' ||
+                    details[1]!==worked)errors.push(title.textContent+' scoring must precede worked solution');
+                if(details.length===2 && !details[0].open &&
+                    Math.abs(details[1].getBoundingClientRect().top-details[0].getBoundingClientRect().bottom)>1){
+                    errors.push(title.textContent+' disclosure targets have a competing blank gap');
+                }
+            }
+        }
+        return errors;
+    }));
+    assert.deepEqual(failures,[],name+' question identity, award and subordinate groups');
+}
 test('reports and dashboard retain exact awards, readable mobile/print layout and source navigation', {timeout:180000}, async()=>{
     const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
     const server=http.createServer(async(req,res)=>{
@@ -159,6 +199,7 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
             }
             for(const width of [1280,750,390,320]){
                 await page.setViewportSize({width,height:1000});
+                await verifyQuestionGrouping(page,name);
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' '+width+'px page overflow');
                 const oversized=await page.evaluate(()=>{
                     const closed=[...document.querySelectorAll('details')].filter(detail=>!detail.open);
@@ -180,12 +221,30 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
                     await page.locator('.q-card,.question-card').first().screenshot({
                         path:path.join(process.env.MCM_REPORT_EVIDENCE,'question-'+name.replace('.html','')+'-'+width+'.png')
                     });
+                    if(name==='final-rehearsal-2026-11-22.html'){
+                        await page.locator('#question-2').screenshot({
+                            path:path.join(process.env.MCM_REPORT_EVIDENCE,'partial-question-'+width+'.png')
+                        });
+                    }
                     await page.evaluate(()=>scrollTo(0,0));
                 }
+            }
+            const firstAward=page.locator('.question-heading .question-score').first();
+            const firstScoring=page.locator('.question-assessment > details').first();
+            if(await firstScoring.count()){
+                const position=()=>firstAward.evaluate(el=>{
+                    const rect=el.getBoundingClientRect();return {left:rect.left,top:rect.top+scrollY};
+                });
+                const before=await position();
+                const open=await firstScoring.evaluate(el=>el.open);
+                await firstScoring.evaluate(el=>{el.open=true;});
+                assert.deepEqual(await position(),before,name+' expanding scoring does not relocate its award');
+                await firstScoring.evaluate((el,open)=>{el.open=open;},open);
             }
             await page.emulateMedia({media:'print'});
             const closedDetails=await page.locator('details:not([open])').count();
             await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
+            await verifyQuestionGrouping(page,name);
             assert.equal(await page.locator('details:not([open])').count(),0,name+' prints all solutions and scoring');
             assert.ok(await page.locator('.question-layout').evaluateAll(layouts=>layouts.every(el=>
                 getComputedStyle(el).gridTemplateColumns.split(' ').length===1)),name+' prints evidence in one readable column');

@@ -112,10 +112,10 @@ window.addEventListener('DOMContentLoaded', function () {
       row.append(element('td', question.id));
       const problem = element('td', question.problem);
       const details = element('details');
-      details.append(element('summary', 'Worked solution and scoring'));
-      details.append(element('p', question.solution));
+      details.append(element('summary', 'Scoring and worked solution'));
       const confirmed = question.earned !== null && question.points !== null;
       details.append(element('p', confirmed ? 'Teacher annotation: ' + question.earned + '/' + question.points + '. No matching rubric was provided; no deduction rationale is inferred.' : 'Teacher annotation is ambiguous. Excluded from subtotal; no score inferred.', 'note'));
+      details.append(element('p', question.solution));
       problem.append(details);
       row.append(problem);
       const work = element('td', question.answer);

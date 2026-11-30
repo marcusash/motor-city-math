@@ -111,12 +111,39 @@
             wrap.replaceWith(cards);
         });
         root.querySelectorAll('.q-card,.question-card').forEach(function (card) {
+            var legacyHeader = card.querySelector(':scope > .q-header');
+            if (legacyHeader) {
+                var legacyAward = legacyHeader.querySelector('.badge-score,.pts');
+                if (legacyAward) {
+                    var legacyTitle = element('h2', Array.from(legacyHeader.children)
+                        .filter(function (node) { return node !== legacyAward; })
+                        .map(function (node) { return node.textContent.trim(); }).join(' \u00b7 '));
+                    legacyHeader.replaceChildren(legacyTitle, legacyAward);
+                    legacyHeader.classList.remove('q-header');
+                    legacyHeader.classList.add('question-heading');
+                    legacyAward.classList.remove('ml-auto');
+                    legacyAward.classList.add('question-score');
+                }
+            }
             var title = card.querySelector(':scope > h2');
             var score = card.querySelector(':scope > .question-score');
             if (title && score) {
                 var heading = element('div', undefined, 'question-heading');
                 title.before(heading);
                 heading.append(title, score);
+            }
+            var award = card.querySelector(':scope > .question-heading > .question-score');
+            if (award && /^\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?(?:\s|$)/.test(award.textContent.trim())) {
+                award.prepend(document.createTextNode('Awarded '));
+            }
+            var workLabel = card.querySelector('.question-work > h3');
+            if (workLabel && workLabel.textContent === "Kai's visible work") {
+                workLabel.textContent = card.querySelector('.evidence-warning') ?
+                    'Visible work after correction' : 'Visible work';
+            }
+            var assessment = card.querySelector('.question-assessment');
+            if (assessment && !assessment.querySelector(':scope > .assessment-label')) {
+                assessment.prepend(element('h3', 'Assessment', 'assessment-label'));
             }
             if (!card.querySelector('img')) {
                 var work = card.querySelector('.question-work') || card;
