@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-11-21",
+  "evidence_kind": "original-submitted-work",
+  "page_numbering": "source_page is the 1-based completed submission PDF page, not the printed page label or report page",
+  "crop_box_format": "Normalized [left, top, right, bottom] coordinates within the original rasterized submission page",
+  "image_processing": "Existing parent-report crops copied byte-for-byte; no redrawing, correction, resizing or contrast changes",
+  "privacy": "Identifying headers excluded; all 16 crops visually inspected before transfer",
+  "notes": [
+    "Source page 1 contains cover instructions, not a graded response.",
+    "Question 4(e) was crossed out; the question 8 graph was optional.",
+    "These are original responses, not later correction-guide answers."
+  ],
+  "images": [
+    { "question": 1, "source_page": 2, "file": "kai-finals-nov21-question-01.png", "crop_box": [0.045, 0.095, 0.98, 0.5] },
+    { "question": 2, "source_page": 2, "file": "kai-finals-nov21-question-02.png", "crop_box": [0.045, 0.5, 0.98, 0.895] },
+    { "question": 3, "source_page": 3, "file": "kai-finals-nov21-question-03.png", "crop_box": [0.01, 0.11, 0.94, 0.307] },
+    { "question": 4, "source_page": 3, "file": "kai-finals-nov21-question-04.png", "crop_box": [0.01, 0.287, 0.96, 0.69] },
+    { "question": 5, "source_page": 4, "file": "kai-finals-nov21-question-05.png", "crop_box": [0.065, 0.08, 0.96, 0.46] },
+    { "question": 6, "source_page": 4, "file": "kai-finals-nov21-question-06.png", "crop_box": [0.06, 0.465, 0.97, 0.96] },
+    { "question": 7, "source_page": 5, "file": "kai-finals-nov21-question-07.png", "crop_box": [0.01, 0.105, 0.97, 0.7] },
+    { "question": 8, "source_page": 6, "file": "kai-finals-nov21-question-08.png", "crop_box": [0.06, 0.06, 0.97, 0.59] },
+    { "question": 9, "source_page": 7, "file": "kai-finals-nov21-question-09.png", "crop_box": [0.01, 0.09, 0.97, 0.695] },
+    { "question": 10, "source_page": 7, "file": "kai-finals-nov21-question-10.png", "crop_box": [0.04, 0.675, 0.99, 0.975] },
+    { "question": 11, "source_page": 8, "file": "kai-finals-nov21-question-11.png", "crop_box": [0.06, 0.1, 0.98, 0.485] },
+    { "question": 12, "source_page": 8, "file": "kai-finals-nov21-question-12.png", "crop_box": [0.06, 0.47, 0.98, 0.85] },
+    { "question": 13, "source_page": 9, "file": "kai-finals-nov21-question-13.png", "crop_box": [0.01, 0.105, 0.99, 0.515] },
+    { "question": 14, "source_page": 9, "file": "kai-finals-nov21-question-14.png", "crop_box": [0.01, 0.47, 0.98, 0.925] },
+    { "question": 15, "source_page": 10, "file": "kai-finals-nov21-question-15.png", "crop_box": [0.06, 0.085, 0.98, 0.647] },
+    { "question": 16, "source_page": 10, "file": "kai-finals-nov21-question-16.png", "crop_box": [0.06, 0.645, 0.98, 0.95] }
+  ]
+}
