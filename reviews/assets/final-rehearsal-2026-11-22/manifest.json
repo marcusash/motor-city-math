@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-11-22",
+  "evidence_kind": "original-submitted-work",
+  "page_numbering": "source_page is the 1-based completed submission PDF page, not the report page",
+  "crop_box_format": "Normalized [left, top, right, bottom] coordinates within the original rasterized submission page",
+  "image_processing": "Existing parent-report crops copied byte-for-byte; no redrawing, correction, resizing or contrast changes",
+  "privacy": "Identifying headers excluded; all 20 crops visually inspected before transfer",
+  "notes": [
+    "Source page 19 is the printed given graph for question 13(d), not a student response; it is not included.",
+    "Question 13(d)'s original inverse drawing and shared-point explanation are on source page 20.",
+    "The later question 7 score correction did not change the original handwriting images.",
+    "These are full parent-report evidence crops, not selected correction-guide crops."
+  ],
+  "images": [
+    { "question": 1, "source_page": 1, "response": "written", "file": "kai-rehearsal-evidence-parent-q1-p1.png", "crop_box": [0.01, 0.195, 0.995, 0.62] },
+    { "question": 1, "source_page": 2, "response": "graph", "file": "kai-rehearsal-evidence-parent-q1-p2.png", "crop_box": [0.235, 0.19, 0.78, 0.85] },
+    { "question": 2, "source_page": 3, "response": "written-and-graph", "file": "kai-rehearsal-evidence-parent-q2-p3.png", "crop_box": [0.01, 0.13, 0.995, 0.88] },
+    { "question": 3, "source_page": 4, "response": "written", "file": "kai-rehearsal-evidence-parent-q3-p4.png", "crop_box": [0.01, 0.13, 0.995, 0.5] },
+    { "question": 4, "source_page": 5, "response": "written", "file": "kai-rehearsal-evidence-parent-q4-p5.png", "crop_box": [0.01, 0.12, 0.995, 0.93] },
+    { "question": 4, "source_page": 6, "response": "graph", "file": "kai-rehearsal-evidence-parent-q4-p6.png", "crop_box": [0.25, 0.18, 0.73, 0.6] },
+    { "question": 5, "source_page": 7, "response": "written", "file": "kai-rehearsal-evidence-parent-q5-p7.png", "crop_box": [0.01, 0.12, 0.995, 0.93] },
+    { "question": 6, "source_page": 8, "response": "written-with-printed-given-graph", "file": "kai-rehearsal-evidence-parent-q6-p8.png", "crop_box": [0.01, 0.14, 0.995, 0.77] },
+    { "question": 7, "source_page": 9, "response": "written", "file": "kai-rehearsal-evidence-parent-q7-p9.png", "crop_box": [0.01, 0.13, 0.995, 0.74] },
+    { "question": 7, "source_page": 10, "response": "graph", "file": "kai-rehearsal-evidence-parent-q7-p10.png", "crop_box": [0.275, 0.18, 0.79, 0.64] },
+    { "question": 8, "source_page": 11, "response": "written", "file": "kai-rehearsal-evidence-parent-q8-p11.png", "crop_box": [0.01, 0.12, 0.995, 0.59] },
+    { "question": 9, "source_page": 12, "response": "written", "file": "kai-rehearsal-evidence-parent-q9-p12.png", "crop_box": [0.01, 0.14, 0.995, 0.9] },
+    { "question": 9, "source_page": 13, "response": "graph", "file": "kai-rehearsal-evidence-parent-q9-p13.png", "crop_box": [0.28, 0.18, 0.79, 0.78] },
+    { "question": 10, "source_page": 14, "response": "written", "file": "kai-rehearsal-evidence-parent-q10-p14.png", "crop_box": [0.01, 0.13, 0.995, 0.79] },
+    { "question": 11, "source_page": 15, "response": "written-and-graph", "file": "kai-rehearsal-evidence-parent-q11-p15.png", "crop_box": [0.01, 0.12, 0.995, 0.89] },
+    { "question": 12, "source_page": 16, "response": "written", "file": "kai-rehearsal-evidence-parent-q12-p16.png", "crop_box": [0.01, 0.12, 0.995, 0.61] },
+    { "question": 12, "source_page": 17, "response": "graph", "file": "kai-rehearsal-evidence-parent-q12-p17.png", "crop_box": [0.27, 0.19, 0.77, 0.81] },
+    { "question": 13, "source_page": 18, "response": "written", "file": "kai-rehearsal-evidence-parent-q13-p18.png", "crop_box": [0.01, 0.14, 0.995, 0.62] },
+    { "question": 13, "source_page": 20, "response": "inverse-drawing-and-shared-point-explanation", "file": "kai-rehearsal-evidence-parent-q13-p20.png", "crop_box": [0.01, 0.13, 0.995, 0.74] },
+    { "question": 14, "source_page": 21, "response": "written", "file": "kai-rehearsal-evidence-parent-q14-p21.png", "crop_box": [0.01, 0.14, 0.995, 0.54] }
+  ]
+}
