@@ -45,14 +45,20 @@ summary { cursor:pointer; }
  body { padding:0; } .back-link { display:none; } .badge,.score-big { color:black; background:none; } tr { break-inside:avoid; }
 }
 </style>
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="../shared/reports.css">
+<link rel="stylesheet" href="../shared/katex/katex.min.css">
+<script defer src="../shared/katex/katex.min.js"></script>
+<script defer src="../shared/katex/auto-render.min.js"></script>
+<script defer src="../shared/report-format.js"></script>
 </head>
-<body>
+<body class="mcm-report">
 <main class="container">
 <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
 <h1>Assessment 2: Rational Functions (Teacher-Scored)</h1>
-<p class="subtitle">Pre-Calculus | Reviewed November 9, 2026 | Assessment date and elapsed time not shown</p>
+<p class="subtitle">Reviewed November 9, 2026</p>
 <div class="summary-card">
-  <h2>Sum of all teacher-annotated scores</h2>
+  <h2>Teacher score</h2>
   <span class="score-big" id="score"></span>
   <p>All 14 teacher marks across 13 numbered questions are included. The displayed total and percentage are our arithmetic sum, not an overall score written by the teacher and not an official course grade.</p>
   <p><strong>Corrections do not change the grade:</strong> Marcus confirms that pages 1 and 2 were corrected after scoring. The teacher's annotated awards remain authoritative even where the current writing is correct. The original pre-correction answers cannot be reconstructed from this scan.</p>
@@ -115,20 +121,19 @@ window.addEventListener('DOMContentLoaded', function () {
       const work = element('td', question.answer);
       const evidence = data.evidence[question.id];
       const original = element('details', undefined, 'evidence');
-      original.append(element('summary', 'Scanned work and teacher mark: ' + evidence.label));
+      original.append(element('summary', 'Source notes'));
       original.append(element('p', 'Source page ' + evidence.page + '. ' + evidence.label + '.' +
         (evidence.page <= 2 ? ' This page includes later corrections; its teacher score is unchanged.' : ''), 'note'));
-      const full = element('a', 'Open full-resolution crop in a new tab');
+      const full = element('a', 'Page ' + evidence.page +
+        (evidence.page <= 2 ? ' \u00b7 Later corrections' : '') + ' \u00b7 Full-size image');
       full.href = 'assets/assessment-2-rational-functions/' + evidence.file;
       full.target = '_blank';
       full.rel = 'noopener';
-      original.append(full);
       const image = element('img', undefined, 'source-image');
       image.src = full.href;
       image.alt = evidence.label + ', source page ' + evidence.page + "; Kai's work and teacher annotations, with name and header removed";
       image.loading = 'lazy';
-      original.append(image);
-      work.append(original);
+      work.append(original, image, full);
       row.append(work);
       const status = !confirmed ? 'zero' : question.earned === question.points ? 'correct' : question.earned === 0 ? 'zero' : 'partial';
       const label = !confirmed ? 'Unconfirmed mark' : status === 'correct' ? 'Full credit' : status === 'zero' ? 'Zero awarded' : 'Partial credit';

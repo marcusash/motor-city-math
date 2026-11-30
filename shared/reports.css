@@ -10,12 +10,12 @@ body.mcm-report {
     --border-default: var(--fd-border2, rgba(255,255,255,0.14));
     --border-subtle: var(--fd-border, rgba(255,255,255,0.07));
     --bg-highlight: var(--fd-raised, #1c2128);
-    --color-correct: var(--fd-green, #3FB950);
-    --color-correct-bg: #0D2818;
-    --color-incorrect: #FF3A55;
-    --color-incorrect-bg: #2D0A12;
-    --color-warning: #F5C842;
-    --color-warning-bg: #2D2408;
+    --color-correct: var(--text-primary);
+    --color-correct-bg: var(--bg-input);
+    --color-incorrect: var(--text-primary);
+    --color-incorrect-bg: var(--bg-input);
+    --color-warning: var(--text-primary);
+    --color-warning-bg: var(--bg-input);
     --bg: var(--bg-page);
     --surface: var(--bg-card);
     --card: var(--bg-card);
@@ -59,7 +59,11 @@ body.mcm-report {
     margin: 0 0 16px; color: var(--text-secondary); font-size: var(--text-sm); text-align: left;
 }
 .mcm-report :is(.note, .muted, .meta, figcaption) { color: var(--text-secondary); }
-.mcm-report .review-header { text-align: left; margin-bottom: 16px; }
+.mcm-report .review-header {
+    display: block; text-align: left; margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-default); border-image: none;
+}
+.mcm-report .review-header::after { display: none; }
 .mcm-report :is(a, summary) { color: var(--accent-blue); }
 .mcm-report :is(a, summary):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
 .mcm-report :is(.back-link, .back) {
@@ -100,9 +104,6 @@ body.mcm-report {
 .mcm-report .q-card { padding: 16px; margin-bottom: 12px; }
 .mcm-report :is(.q-header, .q-problem) { margin-bottom: 8px; }
 .mcm-report .q-header { flex-wrap: wrap; }
-.mcm-report .q-card.correct { border-left-color: var(--color-correct); }
-.mcm-report .q-card.partial { border-left-color: var(--color-warning); }
-.mcm-report .q-card.incorrect { border-left-color: var(--color-incorrect); }
 .mcm-report .parts-list li { display: block; }
 .mcm-report .part-label { display: inline-block; margin-right: 8px; }
 .mcm-report .answer-box { min-width: 0; }
@@ -123,8 +124,7 @@ body.mcm-report {
     background: var(--bg-highlight); color: var(--text-secondary); font-weight: 600;
 }
 .mcm-report .review-container th { color: var(--text-primary); }
-.mcm-report .table-wrap td:nth-child(2) { min-width: 230px; }
-.mcm-report .table-wrap td:nth-child(3) { min-width: 220px; }
+.mcm-report .table-wrap :is(th, td) { min-width: 0; overflow-wrap: anywhere; }
 .mcm-report .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: var(--text-xs); font-weight: 600; }
 .mcm-report .badge.correct { background: var(--color-correct-bg); color: var(--color-correct); }
 .mcm-report .badge:is(.partial, .incorrect) { background: var(--color-warning-bg); color: var(--color-warning); }
@@ -141,10 +141,71 @@ body.mcm-report {
 .mcm-report .sections-row .bar-fill.good { background: var(--color-warning); }
 .mcm-report .bar-fill.needs-work { background: var(--color-incorrect); }
 .mcm-report .banner { background: var(--color-warning-bg); border-left-color: var(--color-warning); }
+/* Legacy report styles and inline status colors must not recolor prose or equations. */
+.mcm-report :is(h1, h2, h3, h4, p, li, th, td, span, strong, b, em, code, div,
+    .value, .std-grade, .section-score, .q-num, .q-badge, .badge-score,
+    .alabel, .elabel, .clabel, .tlabel, .ptitle, .pname, .tag, .pts) {
+    color: var(--text-primary) !important;
+}
+.mcm-report :is(.meta, .subtitle, .note, .muted, .sub, .detail, .denom,
+    .score-pct, .label, .std-label, figcaption, .footer-note) {
+    color: var(--text-secondary) !important;
+}
+.mcm-report :is(a, summary) { color: var(--accent-blue) !important; }
+.mcm-report :is(.correct, .partial, .incorrect, .reference-box, .answer-box,
+    .error-note, .coaching-note, .teacher-note, .pattern-callout, .highlight-box,
+    .critical-banner, .banner, .coaching, .blank-note) {
+    color: var(--text-primary); background: var(--bg-input); border-color: var(--border-default);
+}
+.mcm-report :is(.q-card, .question-card, .error-item) {
+    background: var(--bg-card); border: 1px solid var(--border-default);
+}
+.mcm-report :is(.error-note, .coaching-note, .teacher-note, .analysis,
+    .banner, .pattern-callout, .reference-box, .highlight-box, .critical-banner, .blank-note) {
+    border: 1px solid var(--border-default);
+}
+.mcm-report :is(h2, h3, th, .section-title, .section-label) {
+    text-transform: none; letter-spacing: normal;
+}
+.mcm-report :is(h2, h3) { font-weight: 700; }
+.mcm-report .q-card h2 { margin: 0 0 8px; font-size: var(--text-lg); }
+.mcm-report .q-card h3 { margin: 16px 0 8px; font-size: var(--text-base); }
+.mcm-report :is(.answer-box, .error-note, .coaching-note, .teacher-note, .coaching) {
+    padding: 12px 16px; border-radius: 6px; line-height: 1.65;
+}
+.mcm-report .answer-box { padding: 0; border: 0; background: transparent; }
+.mcm-report :is(.katex, .katex *) { color: inherit !important; }
+.mcm-report .katex { font-size: 1.05em; }
+.mcm-report .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.mcm-report .katex-display > .katex { white-space: nowrap; }
+.mcm-report .rubric-table { table-layout: auto; min-width: 0; }
+.mcm-report .rubric-table :is(th, td):nth-child(2) {
+    width: 5.5rem; min-width: 5.5rem; white-space: nowrap; overflow-wrap: normal;
+}
+.mcm-report .rubric-table :is(th, td):first-child { min-width: 8rem; }
+.mcm-report .rubric-table td:nth-child(3) { min-width: 16rem; }
+.mcm-report .question-summary { table-layout: fixed; }
+.mcm-report .question-summary :is(th, td):first-child { width: 12%; }
+.mcm-report .question-summary :is(th, td):last-child { width: 22%; }
+.mcm-report .question-summary :is(th, td):is(:first-child, :last-child) { white-space: nowrap; overflow-wrap: normal; }
+.mcm-report .question-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px;
+}
+.mcm-report :is(.question-work, .question-assessment) { min-width: 0; overflow-wrap: anywhere; }
+.mcm-report .question-work figure { margin: 12px 0; }
+.mcm-report .question-score { font-weight: 700; }
+.mcm-report .question-work .source-image { width: 100%; }
+.mcm-report .notes-card.report-context { margin-top: 24px; }
 @media (max-width: 600px) {
     body.mcm-report { padding: 16px 12px 32px; }
     .mcm-report :is(.answer-grid, .error-item .comparison) { grid-template-columns: minmax(0, 1fr); }
     .mcm-report :is(.q-card, .question-card, .summary-card, .notes-card, .card, article) { padding: 12px; }
+    .mcm-report .question-layout { grid-template-columns: minmax(0, 1fr); }
+    .mcm-report :is(th, td) { padding: 8px 6px; }
+    .mcm-report .rubric-table { table-layout: fixed; }
+    .mcm-report .rubric-table :is(th, td):nth-child(n) { min-width: 0; }
+    .mcm-report .rubric-table :is(th, td):nth-child(2) { width: 4rem; }
+    .mcm-report .rubric-table :is(th, td):first-child { width: 28%; }
 }
 @media print {
     body.mcm-report {
@@ -153,9 +214,10 @@ body.mcm-report {
         --text-primary: black; --text-secondary: #333;
         --accent-blue: #1D42BA; --accent-navy: black;
         --border-default: #999; --border-subtle: #CCC;
-        --color-correct: #1B7D3A; --color-correct-bg: white;
-        --color-incorrect: #C8102E; --color-incorrect-bg: white;
-        --color-warning: #8A6200; --color-warning-bg: white;
+        --bg-input: white;
+        --color-correct: black; --color-correct-bg: white;
+        --color-incorrect: black; --color-incorrect-bg: white;
+        --color-warning: black; --color-warning-bg: white;
         max-width: none; padding: 0; min-height: 0;
     }
     .mcm-report :is(.back-link, .back) { display: none; }
@@ -166,4 +228,6 @@ body.mcm-report {
     .mcm-report .source-image { max-height: 8in; object-fit: contain; }
     .mcm-report .score-big { color: black; }
     .mcm-report .report-context::details-content { content-visibility: visible; }
+    .mcm-report .rubric-table :is(th, td):nth-child(n) { min-width: 0; }
+    .mcm-report .katex-display { overflow: visible; }
 }

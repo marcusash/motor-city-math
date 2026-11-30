@@ -42,7 +42,7 @@ function report(name) {
     return {context,nodes,events,data:context.window.practiceGradeReport};
 }
 const renderer = fs.readFileSync(path.join(root,'shared','practice-report.js'),'utf8');
-test('three reports preserve original awards, complete component explanations and text-only delivery', () => {
+test('three reports preserve original awards, complete component explanations and source evidence', () => {
     names.forEach((name,index) => {
         const {context,nodes,events,data} = report(name);
         assert.equal(data.earned,expected[index].earned);
@@ -65,10 +65,13 @@ test('three reports preserve original awards, complete component explanations an
         vm.runInContext(renderer,context);
         const all=descend(nodes.report);
         assert.equal(all.filter(n=>n.tag==='article').length,data.questions.length);
-        assert.equal(all.filter(n=>n.tag==='details').length,data.questions.length);
+        assert.equal(all.filter(n=>n.tag==='details').length,data.questions.length+1);
+        assert.equal(all.filter(n=>n.tag==='img').length,[0,16,20][index]);
         assert.ok(all.some(n=>n.id==='score' && text(n).startsWith(data.earned+'/'+data.points)));
         assert.ok(all.some(n=>n.href===data.pdf));
-        assert.match(text(nodes.report),/not teacher-awarded marks/);
+        assert.ok(all.some(n=>n.className==='notes-card report-context' && text(n).includes(data.provenance)));
+        assert.match(text(nodes.report),/Reviewed November/);
+        assert.doesNotMatch(text(nodes.report),/Precalculus \| Reviewed/);
         const detail=all.find(n=>n.tag==='details');
         detail.open=false;
         events.beforeprint();
@@ -88,6 +91,33 @@ test('three reports preserve original awards, complete component explanations an
     assert.equal(rehearsal.questions[6].earned,9);
     assert.match(rehearsal.questions[6].components.at(-1).reason,/reading error, removed/);
     assert.match(rehearsal.notes.join(' '),/supersedes the initial 92.5/);
+});
+test('original-answer images exactly match the question and page inventories', () => {
+    for (const name of names.slice(1)) {
+        const {data}=report(name);
+        const manifest=JSON.parse(fs.readFileSync(path.join(root,'reviews','assets',name,'manifest.json'),'utf8'));
+        const actual=Array.from(data.questions,q=>Array.from(q.evidence,source=>({
+            question:q.id, source_page:source.page, file:path.basename(source.file)
+        }))).flat();
+        assert.deepEqual(actual,manifest.images.map(({question,source_page,file})=>({question,source_page,file})));
+        for(const q of data.questions) for(const source of q.evidence) {
+            assert.ok(fs.existsSync(path.join(root,'reviews',source.file)));
+        }
+    }
+    assert.deepEqual(Array.from(report(names[2]).data.questions[12].evidence,source=>source.page),[18,20]);
+});
+test('invalid answer evidence produces an explicit report error', () => {
+    for (const mutate of [
+        data=>{data.questions[0].evidence='not an array';},
+        data=>{data.questions[0].evidence[0].file='../unrelated.png';},
+        data=>{data.questions[0].evidence[0].page=0;},
+        data=>{data.questions[0].evidence[0].label='';}
+    ]) {
+        const {context,nodes,data}=report(names[1]);
+        mutate(data);
+        assert.throws(()=>vm.runInContext(renderer,context),/Invalid answer evidence/);
+        assert.match(nodes.report.textContent,/Report unavailable/);
+    }
 });
 test('invalid source data fails visibly rather than displaying a success-shaped score', () => {
     for(const mutate of [

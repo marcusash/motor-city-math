@@ -1,4 +1,4 @@
-/* Text-only practice reports share one renderer and keep scoring in their data files. */
+/* Practice reports share one renderer and keep scoring in their data files. */
 (function () {
     'use strict';
     var data = window.practiceGradeReport;
@@ -25,6 +25,14 @@
     }
     var ids = new Set();
     data.questions.forEach(function (question) {
+        if (question.evidence !== undefined && (!Array.isArray(question.evidence) ||
+            question.evidence.some(function (source) {
+                return !source || !/^assets\/[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(source.file) ||
+                    !Number.isInteger(source.page) || source.page < 1 ||
+                    typeof source.label !== 'string' || !source.label.trim();
+            }))) {
+            fail('Invalid answer evidence for question ' + question.id + '.');
+        }
         if (ids.has(String(question.id)) || !validAward(question.earned, question.points) ||
             !Array.isArray(question.components) || !question.components.length ||
             question.components.some(function (component) {
@@ -44,8 +52,11 @@
     root.lastChild.href = '../index.html';
     var header = element('header', undefined, 'review-header');
     header.append(element('h1', data.title));
-    header.append(element('p', 'Precalculus | Reviewed ' + data.reviewedOn +
-        ' (Pacific) | Completion date and elapsed time unknown', 'meta'));
+    var reviewDate = new Date(data.reviewedOn + 'T12:00:00Z');
+    if (Number.isNaN(reviewDate.getTime())) fail('Invalid review date.');
+    header.append(element('p', 'Reviewed ' + reviewDate.toLocaleDateString('en-US', {
+        month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+    }), 'meta'));
     root.append(header);
     var summary = element('section', undefined, 'summary-card');
     summary.append(element('h2', 'Practice score'));
@@ -53,9 +64,6 @@
     score.id = 'score';
     score.append(element('span', '/' + possible + ' (' + (earned / possible * 100).toFixed(1) + '%)', 'denom'));
     summary.append(score);
-    summary.append(element('p', data.provenance));
-    summary.append(element('p', 'Practice scoring, not teacher-awarded marks or an official course grade. ' +
-        'Review dates are not completion dates; an exam allowance is not observed elapsed time.', 'note'));
     var actions = element('div', undefined, 'review-actions');
     var print = element('button', 'Print review');
     print.type = 'button';
@@ -85,10 +93,10 @@
     tableWrap.setAttribute('role', 'region');
     tableWrap.setAttribute('aria-label', 'Question scores');
     tableWrap.tabIndex = 0;
-    var table = element('table');
+    var table = element('table', undefined, 'question-summary');
     var head = element('thead');
     var heading = element('tr');
-    ['Question', 'Focus', 'Practice points'].forEach(function (label) {
+    ['Q', 'Focus', 'Points'].forEach(function (label) {
         var th = element('th', label);
         th.scope = 'col';
         heading.append(th);
@@ -113,15 +121,39 @@
         var card = element('article', undefined, 'q-card ' + (q.earned === q.points ? 'correct' : q.earned ? 'partial' : 'incorrect'));
         card.id = 'question-' + q.id;
         card.append(element('h2', 'Q' + q.id + ': ' + q.title));
-        card.append(element('p', q.earned + '/' + q.points + ' practice points', 'question-score'));
-        if (q.problem) card.append(element('p', q.problem, 'q-problem'));
-        if (q.answer) {
-            card.append(element('h3', 'Recorded work'));
-            card.append(element('p', q.answer));
+        card.append(element('p', q.earned + '/' + q.points, 'question-score'));
+        var assessment = card;
+        if (q.evidence && q.evidence.length) {
+            var layout = element('div', undefined, 'question-layout');
+            var work = element('div', undefined, 'question-work');
+            work.append(element('h3', "Kai's work"));
+            q.evidence.forEach(function (source) {
+                var figure = element('figure');
+                var image = element('img', undefined, 'source-image');
+                image.src = source.file;
+                image.alt = source.label + ', original submission page ' + source.page;
+                image.loading = 'eager';
+                var caption = element('figcaption');
+                var original = element('a', source.label + ' · Page ' + source.page);
+                original.href = source.file;
+                original.target = '_blank';
+                original.rel = 'noopener';
+                caption.append(original);
+                figure.append(image, caption);
+                work.append(figure);
+            });
+            assessment = element('div', undefined, 'question-assessment');
+            layout.append(work, assessment);
+            card.append(layout);
         }
-        card.append(element('h3', 'Worked answer'));
+        if (q.problem) assessment.append(element('p', q.problem, 'q-problem'));
+        if (q.answer) {
+            assessment.append(element('h3', 'Recorded work'));
+            assessment.append(element('p', q.answer));
+        }
+        assessment.append(element('h3', 'Worked answer'));
         (Array.isArray(q.solution) ? q.solution : [q.solution]).forEach(function (line) {
-            if (line) card.append(element('p', line, 'answer-box'));
+            if (line) assessment.append(element('p', line, 'answer-box'));
         });
         if (q.corrections) {
             ['keep', 'change', 'check'].forEach(function (key) {
@@ -129,12 +161,12 @@
                     var correction = element('p');
                     correction.append(element('strong', key[0].toUpperCase() + key.slice(1) + ': '));
                     correction.append(document.createTextNode(q.corrections[key]));
-                    card.append(correction);
+                    assessment.append(correction);
                 }
             });
-        } else if (q.result) card.append(element('p', q.result, 'coaching'));
+        } else if (q.result) assessment.append(element('p', q.result, 'coaching'));
         var details = element('details');
-        details.open = true;
+        details.open = false;
         details.append(element('summary', 'Scoring and partial-credit explanation'));
         var rubricWrap = element('div', undefined, 'table-wrap');
         rubricWrap.setAttribute('role', 'region');
@@ -161,11 +193,12 @@
         rubric.append(rubricBody);
         rubricWrap.append(rubric);
         details.append(rubricWrap);
-        card.append(details);
+        assessment.append(details);
         root.append(card);
     });
-    var notes = element('section', undefined, 'notes-card');
-    notes.append(element('h2', 'Scoring and source notes'));
+    var notes = element('details', undefined, 'notes-card report-context');
+    notes.append(element('summary', 'Scoring and source notes'));
+    notes.append(element('p', data.provenance));
     var list = element('ul');
     data.notes.forEach(function (note) { list.append(element('li', note)); });
     notes.append(list);

@@ -137,6 +137,22 @@ Finish with a short checklist based on the actual errors, not generic advice.
 
 ## Template references and small checks
 
+- All graded assessments use `shared/reports.css` and `shared/report-format.js`.
+  Reuse this standard rather than inventing per-report colors, headings or layouts.
+  The approved baseline is `reviews/assessment-2-rational-functions-grade.html`:
+  concise title/date/score, then each question with actual work beside its grading.
+  Keep detailed rubric/source caveats in expandable notes. Use neutral text and
+  uniform neutral outlines. No colored sidebars or status-colored cards;
+  exact scores communicate the result.
+- New structured practice records use `shared/practice-report.js`. Store exact
+  awards/components, worked LaTeX and `Keep / Change / Check` in the data file.
+  Use the bundled `shared/katex/` renderer and fonts, as practice tests do.
+  Use explicit inline `\(...\)` or display `\[...\]` notation, never guessed
+  conversion of raw text or replacement of handwriting with generated answers.
+- Each available original-answer crop is attached to its question with source-page
+  and original/later-correction labels. Preserve every required page of a split
+  answer. Missing evidence is a recovery blocker, not permission to substitute
+  an authored question page or another assessment's images.
 - Printable baseline: `print/final-practice-2026-11-21/README.md`,
   its paired HTML/PDF files, and `scripts/build-final-practice-2026-11-21.py`.
   Reuse layout patterns; do not execute its old questions as a new draft.
