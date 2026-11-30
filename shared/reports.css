@@ -180,10 +180,15 @@ body.mcm-report {
 .mcm-report :is(h2, h3) { font-weight: 700; }
 .mcm-report .q-card h2 { margin: 0 0 8px; font-size: var(--text-lg); }
 .mcm-report .q-card h3 { margin: 16px 0 8px; font-size: var(--text-base); }
-.mcm-report .question-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
-.mcm-report .question-heading h2 { flex: 1 1 18rem; min-width: 0; font-size: 20px; line-height: 1.3; }
+.mcm-report .question-heading { display: block; margin-bottom: 16px; }
+.mcm-report :is(.q-card, .question-card) .question-heading h2 {
+    min-width: 0; margin: 0; font-size: 20px; line-height: 1.3;
+}
 .mcm-report :is(.question-score, .q-header .pts, .q-header .q-num) { font-size: 20px; }
-.mcm-report .question-score { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mcm-report .question-heading .question-score {
+    display: block; margin: 4px 0 0; padding: 0; white-space: nowrap;
+    font-size: 20px; font-weight: 600; text-align: left; font-variant-numeric: tabular-nums;
+}
 .mcm-report :is(.answer-box, .error-note, .coaching-note, .teacher-note, .coaching) {
     padding: 0; border-radius: 0; line-height: 1.5;
 }
@@ -209,7 +214,10 @@ body.mcm-report {
 }
 .mcm-report :is(.question-work, .question-assessment) { min-width: 0; overflow-wrap: anywhere; }
 .mcm-report .question-work figure { margin: 12px 0; }
-.mcm-report .question-score { font-weight: 700; }
+.mcm-report .question-layout > :is(.question-work, .question-assessment) > h3:first-child {
+    margin: 0 0 8px; font-size: 16px; font-weight: 700;
+}
+.mcm-report .question-assessment > details + details { margin-top: 0; }
 .mcm-report .question-work .source-image { width: 100%; }
 .mcm-report figcaption { font-size: 14px; line-height: 1.4; }
 .mcm-report .notes-card.report-context { margin-top: 24px; }

@@ -161,21 +161,21 @@ window.addEventListener('DOMContentLoaded', function () {
     const header = element('div', undefined, 'question-heading');
     const heading = element('h2', 'Q' + question.id + '. ' + question.title);
     heading.id = 'heading-' + question.id;
-    header.append(heading, element('span', question.earned + '/' + question.points, 'question-score'));
+    header.append(heading, element('span', 'Awarded ' + question.earned + '/' + question.points, 'question-score'));
     card.append(header, element('p', 'Submitted printed page' + (question.pages.length > 1 ? 's ' : ' ') + question.pages.join(', '), 'note'),
       element('p', question.problem));
     const grid = element('div', undefined, 'question-layout');
     const work = element('div', undefined, 'question-work');
-    work.append(element('h3', "Kai's original answer"),
+    work.append(element('h3', 'Original answer'),
       element('p', 'Original answer image unavailable', 'note evidence-unavailable'));
     const assessment = element('div', undefined, 'question-assessment');
-    assessment.append(element('p', question.coaching, 'coaching'));
+    assessment.append(element('h3', 'Assessment', 'assessment-label'),
+      element('p', question.coaching, 'coaching'));
     const reference = element('details', undefined, 'worked-solution');
     reference.append(element('summary', 'Worked solution'),
       element('h3', 'Recorded work'), element('p', question.answer),
       element('h3', 'Reference solution'));
     question.solution.forEach(step => reference.append(element('p', step)));
-    assessment.append(reference);
     grid.append(work, assessment);
     card.append(grid);
     const details = element('details');
@@ -205,7 +205,7 @@ window.addEventListener('DOMContentLoaded', function () {
     table.append(thead, tbody);
     wrap.append(table);
     details.append(wrap);
-    assessment.append(details);
+    assessment.append(details, reference);
     document.getElementById('questions').append(card);
   });
   data.takeaways.forEach(note => document.getElementById('takeaways').append(element('li', note)));

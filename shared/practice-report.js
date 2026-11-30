@@ -125,12 +125,12 @@
         card.id = 'question-' + q.id;
         var questionHeader = element('div', undefined, 'question-heading');
         questionHeader.append(element('h2', 'Q' + q.id + ' \u00b7 ' + q.title),
-            element('p', q.earned + ' / ' + q.points, 'question-score'));
+            element('p', 'Awarded ' + q.earned + ' / ' + q.points, 'question-score'));
         card.append(questionHeader);
         if (q.problem) card.append(element('p', q.problem, 'q-problem'));
         var layout = element('div', undefined, 'question-layout');
         var work = element('div', undefined, 'question-work');
-        work.append(element('h3', "Kai's original answer"));
+        work.append(element('h3', 'Original answer'));
         if (q.evidence && q.evidence.length) {
             q.evidence.forEach(function (source) {
                 var figure = element('figure');
@@ -150,6 +150,7 @@
             });
         } else work.append(element('p', 'Original answer image unavailable', 'note evidence-unavailable'));
         var assessment = element('div', undefined, 'question-assessment');
+        assessment.append(element('h3', 'Assessment', 'assessment-label'));
         layout.append(work, assessment);
         card.append(layout);
         if (q.corrections) {
@@ -171,7 +172,6 @@
         (Array.isArray(q.solution) ? q.solution : [q.solution]).forEach(function (line) {
             if (line) solution.append(element('p', line, 'answer-box'));
         });
-        assessment.append(solution);
         var details = element('details');
         details.open = false;
         details.append(element('summary', 'Detailed scoring'));
@@ -200,7 +200,7 @@
         rubric.append(rubricBody);
         rubricWrap.append(rubric);
         details.append(rubricWrap);
-        assessment.append(details);
+        assessment.append(details, solution);
         root.append(card);
     });
     var notes = element('details', undefined, 'notes-card report-context');

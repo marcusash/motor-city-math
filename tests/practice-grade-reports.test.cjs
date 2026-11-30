@@ -108,6 +108,28 @@ test('original-answer images exactly match the question and page inventories', (
     }
     assert.deepEqual(Array.from(report(names[2]).data.questions[12].evidence,source=>source.page),[18,20]);
 });
+test('question identity owns its award and assessment prioritizes scoring over reference math', () => {
+    for(const name of names){
+        const {context,nodes,data}=report(name);
+        vm.runInContext(renderer,context);
+        const cards=descend(nodes.report).filter(n=>n.tag==='article');
+        cards.forEach((card,index)=>{
+            const heading=card.children[0];
+            assert.equal(heading.className,'question-heading');
+            assert.equal(text(heading.children[1]),'Awarded '+data.questions[index].earned+' / '+data.questions[index].points);
+            const layout=card.children.find(n=>n.className==='question-layout');
+            assert.equal(text(layout.children[0].children[0]),'Original answer');
+            const assessment=layout.children[1];
+            assert.equal(text(assessment.children[0]),'Assessment');
+            const details=assessment.children.filter(n=>n.tag==='details');
+            assert.deepEqual(details.map(n=>text(n.children[0])),['Detailed scoring','Worked solution']);
+        });
+        if(name==='final-rehearsal-2026-11-22'){
+            const assessment=cards[0].children.find(n=>n.className==='question-layout').children[1];
+            assert.equal(assessment.children.length,3,'Full-credit Q1 adds no invented correction or praise');
+        }
+    }
+});
 test('invalid answer evidence produces an explicit report error', () => {
     for (const mutate of [
         data=>{data.questions[0].evidence='not an array';},

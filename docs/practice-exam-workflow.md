@@ -146,6 +146,9 @@ Finish with a short checklist based on the actual errors, not generic advice.
   Keep detailed rubric/source caveats in expandable notes. Use neutral text and
   neutral separators. No colored sidebars or status-colored cards;
   exact scores communicate the result.
+  Put the award directly below its question title in one left-aligned identity
+  block. Below it, align the evidence and Assessment labels; show detailed scoring
+  before worked solutions. Keep this order on phones and in print.
   Show concise corrections first; retain worked solutions, scoring components
   and the question-score index in collapsed disclosures. Expand all disclosures
   for print and use one column for readable evidence and assessments on paper.
