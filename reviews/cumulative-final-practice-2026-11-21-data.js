@@ -15,7 +15,7 @@ window.practiceGradeReport = {
     "Quarter-point graph and completeness awards are FR diagnostic judgments, not teacher rules. Exact original component awards are preserved.",
     "Q15(c) invites evaluation at original input values; that interpretation is accepted. No requirement or deduction has been added.",
     "Completion date, elapsed time, assistance and self-checking are unknown. This is not an official school grade or verified unaided mastery.",
-    "This is the text-only public report; no handwritten pages, submission images, identifying headers or private historical comparisons are included."
+    "Question 4(e) was crossed out in the original; the question 8 graph was optional."
   ],
   "sources": [
     {
@@ -84,19 +84,20 @@ window.practiceGradeReport = {
   "questions": [
     {
       "id": 1,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-01.png","page":2,"label":"Original answer"}],
       "title": "Downward quadratic",
       "earned": 8,
       "points": 8,
       "solution": [
-        "Graph: (2,9), (0,5), (1,8), (3,8), (4,5); zeros (-1,0),(5,0).",
+        "Graph: \\((2,9),(0,5),(1,8),(3,8),(4,5)\\); zeros \\((-1,0),(5,0)\\).",
         "Domain: \\((-\\infty,\\infty)\\).",
         "Range: \\((-\\infty,9]\\).",
-        "x-intercepts: (-1,0),(5,0).",
-        "y-intercept: (0,5).",
+        "x-intercepts: \\((-1,0),(5,0)\\).",
+        "y-intercept: \\((0,5)\\).",
         "Increasing: \\((-\\infty,2)\\).",
         "Decreasing: \\((2,\\infty)\\).",
         "End behavior: \\(x\\to-\\infty, f(x)\\to-\\infty; x\\to\\infty, f(x)\\to-\\infty\\).",
-        "Min/max: maximum 9 at x=2; no minimum."
+        "Min/max: maximum 9 at \\(x=2\\); no minimum."
       ],
       "components": [
         {
@@ -166,14 +167,15 @@ window.practiceGradeReport = {
     },
     {
       "id": 2,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-02.png","page":2,"label":"Original answer"}],
       "title": "Translated square root",
       "earned": 6.25,
       "points": 8,
       "solution": [
         "(a): translate \\(y=\\sqrt{x}\\) left 1 and down 2.",
-        "(b): (-1,-2),(0,-1),(3,0),(8,1). Deduct only .25 for reversed label, not correct plotted point.",
+        "(b): \\((-1,-2),(0,-1),(3,0),(8,1)\\). Deduct only .25 for reversed label, not correct plotted point.",
         "(c): domain \\([-1,\\infty)\\); range \\([-2,\\infty)\\). Domain reasoning .5/1; range 0/1.",
-        "(d): (3,0),(0,-1)."
+        "(d): \\((3,0),(0,-1)\\)."
       ],
       "components": [
         {
@@ -206,19 +208,20 @@ window.practiceGradeReport = {
         }
       ],
       "corrections": {
-        "keep": "Keep plotted (8,1).",
-        "change": "Change label (1,8) to (8,1); add domain [-1,infinity), range [-2,infinity).",
-        "check": "Start (-1,-2) goes right/up."
+        "keep": "Keep plotted \\((8,1)\\).",
+        "change": "Change label \\((1,8)\\) to \\((8,1)\\); add domain \\([-1,\\infty)\\), range \\([-2,\\infty)\\).",
+        "check": "Start \\((-1,-2)\\) goes right/up."
       }
     },
     {
       "id": 3,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-03.png","page":3,"label":"Original answer"}],
       "title": "Quartic structure",
       "earned": 8,
       "points": 8,
       "solution": [
         "(a): \\(x\\to\\pm\\infty, f(x)\\to-\\infty\\).",
-        "(b): degree 4 permits at most 4-1=3 turns.",
+        "(b): degree 4 permits at most \\(4-1=3\\) turns.",
         "(c): nonzero degree-4 polynomial has at most 4 real zeros."
       ],
       "components": [
@@ -247,14 +250,15 @@ window.practiceGradeReport = {
     },
     {
       "id": 4,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-04.png","page":3,"label":"Original answer"}],
       "title": "Cubic factorization/sketch",
       "earned": 7,
       "points": 8,
       "solution": [
         "(a): \\(x(x-5)(x+3)\\).",
-        "(b): (-3,0),(0,0),(5,0).",
+        "(b): \\((-3,0),(0,0),(5,0)\\).",
         "(c): \\(x\\to-\\infty,p(x)\\to-\\infty; x\\to\\infty,p(x)\\to\\infty\\).",
-        "(d): p(1)=-16,p(2)=-30,p(3)=-36,p(4)=-28. Low point belongs near (3,-36), not (1,-16). Credit roots/crossings 1, qualitative shape/ends 1, numerical scale 0/1. Exact turning-point calculation not required. Crossed-out (e) excluded."
+        "(d): \\(p(1)=-16\\), \\(p(2)=-30\\), \\(p(3)=-36\\), \\(p(4)=-28\\). Low point belongs near \\((3,-36)\\), not \\((1,-16)\\). Credit roots/crossings 1, qualitative shape/ends 1, numerical scale 0/1. Exact turning-point calculation not required. Crossed-out (e) excluded."
       ],
       "components": [
         {
@@ -288,18 +292,19 @@ window.practiceGradeReport = {
       ],
       "corrections": {
         "keep": "Keep roots/end directions.",
-        "change": "Match the right dip to the 4-unit y-grid; plot (2,-30),(3,-36),(4,-28).",
+        "change": "Match the right dip to the 4-unit y-grid; plot \\((2,-30),(3,-36),(4,-28)\\).",
         "check": "-36 is nine boxes below zero."
       }
     },
     {
       "id": 5,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-05.png","page":4,"label":"Original answer"}],
       "title": "Algebraic operations/composition",
       "earned": 8,
       "points": 8,
       "solution": [
-        "(a): (f+g)(2)=5.",
-        "(b): (fg)(-1)=(-3)(2)=-6.",
+        "(a): \\((f+g)(2)=5\\).",
+        "(b): \\((fg)(-1)=(-3)(2)=-6\\).",
         "(c): \\(f(g(x))=(x+3)^2-4=x^2+6x+5\\).",
         "(d): \\(g(f(x))=x^2-1\\ne x^2+6x+5\\).",
         "(e): \\((x+1)(x+5)=0\\Rightarrow x=-1,-5\\)."
@@ -344,14 +349,15 @@ window.practiceGradeReport = {
     },
     {
       "id": 6,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-06.png","page":4,"label":"Original answer"}],
       "title": "Table operations/quotient domain",
       "earned": 8,
       "points": 8,
       "solution": [
-        "(a): (2f-g)(0)=2(-1)-2=-4.",
-        "(b): f(g(1))=f(0)=-1.",
-        "(c): g(f(-2))=g(3) undefined in given table.",
-        "(d): (f/g)(1)=4/0 undefined.",
+        "(a): \\((2f-g)(0)=2(-1)-2=-4\\).",
+        "(b): \\(f(g(1))=f(0)=-1\\).",
+        "(c): \\(g(f(-2))=g(3)\\) undefined in given table.",
+        "(d): \\((f/g)(1)=\\frac40\\) undefined.",
         "(e): \\(\\frac{x+1}{(x-3)(x+2)}\\), domain \\((-\\infty,-2)\\cup(-2,3)\\cup(3,\\infty)\\). Formula/factors 2, excluded inputs 1, complete interval 1. Treat final interval as governing answer."
       ],
       "components": [
@@ -394,14 +400,15 @@ window.practiceGradeReport = {
     },
     {
       "id": 7,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-07.png","page":5,"label":"Original answer"}],
       "title": "Line/quadratic piecewise",
       "earned": 5.5,
       "points": 8,
       "solution": [
-        "(a): open (1,0) on line; closed (1,-1) on parabola.",
-        "(b): f(-2)=3,f(1)=-1,f(3)=7.",
+        "(a): open \\((1,0)\\) on line; closed \\((1,-1)\\) on parabola.",
+        "(b): \\(f(-2)=3\\), \\(f(1)=-1\\), \\(f(3)=7\\).",
         "(c): domain \\((-\\infty,\\infty)\\); range \\([-1,\\infty)\\). Domain coverage .5/1; range 0/1. Correct graph endpoints retain own credit.",
-        "(d): \\(-x+1=7\\Rightarrow x=-6<1\\); \\(x^2-2=7\\Rightarrow x=\\pm3\\), keep 3 because 3>=1, reject -3. Solutions 1/1; branch verification 0/1."
+        "(d): \\(-x+1=7\\Rightarrow x=-6<1\\); \\(x^2-2=7\\Rightarrow x=\\pm3\\), keep 3 because \\(3\\ge1\\), reject \\(-3\\). Solutions 1/1; branch verification 0/1."
       ],
       "components": [
         {
@@ -434,21 +441,22 @@ window.practiceGradeReport = {
         }
       ],
       "corrections": {
-        "keep": "Keep solutions -6,3 and graph.",
-        "change": "Domain is all real, range [-1,infinity); match -6 to x<1 and 3 to x>=1.",
+        "keep": "Keep solutions \\(-6,3\\) and graph.",
+        "change": "Domain is all real, range \\([-1,\\infty)\\); match \\(-6\\) to \\(x<1\\) and 3 to \\(x\\ge1\\).",
         "check": "Use the line for -6, parabola for 3."
       }
     },
     {
       "id": 8,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-08.png","page":6,"label":"Original answer"}],
       "title": "Capped parking model",
       "earned": 7.5,
       "points": 8,
       "solution": [
         "(a): \\(P(t)=\\begin{cases}5&0<t\\le2\\\\4t-3&2<t<7\\\\25&7\\le t\\le24\\end{cases}\\). Equally valid: include 7 in middle and start last above 7. Rules/switch 2.5; complete boundaries 0/.5.",
-        "(b): P(1.5)=5,P(4)=13,P(10)=25.",
-        "(c): 4t-3=17 gives t=5 hours.",
-        "(d): P(8)=P(12)=25. Optional graph not graded."
+        "(b): \\(P(1.5)=5\\), \\(P(4)=13\\), \\(P(10)=25\\).",
+        "(c): \\(4t-3=17\\) gives \\(t=5\\) hours.",
+        "(d): \\(P(8)=P(12)=25\\). Optional graph not graded."
       ],
       "components": [
         {
@@ -482,20 +490,21 @@ window.practiceGradeReport = {
       ],
       "corrections": {
         "keep": "Keep the rules.",
-        "change": "Give t=7 a piece and stop at 24.",
-        "check": "P(7)=4(7)-3=25; every allowed time is covered."
+        "change": "Give \\(t=7\\) a piece and stop at 24.",
+        "check": "\\(P(7)=4(7)-3=25\\); every allowed time is covered."
       }
     },
     {
       "id": 9,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-09.png","page":7,"label":"Original answer"}],
       "title": "Transformed reciprocal",
       "earned": 6,
       "points": 8,
       "solution": [
-        "(a): from y=1/x, vertical stretch 3, x-axis reflection, right 2, up 1. Four features .25 each; stretch/up-shift credited only.",
-        "(b): vertical x=2; horizontal y=1.",
-        "(c): (0,5/2),(1,4),(3,-2),(4,-1/2). One .25 plotting deduction; shape retains credit despite later monotonicity answer.",
-        "(d): domain \\((-\\infty,2)\\cup(2,\\infty)\\); range \\((-\\infty,1)\\cup(1,\\infty)\\); x-intercept (5,0), y-intercept (0,5/2). Increasing separately on each domain interval, decreasing nowhere. Both distant ends approach 1. Six categories .5 each: domain/range/y-intercept full; direction .25 for correct left; x-intercept/end zero.",
+        "(a): from \\(y=\\frac1x\\), vertical stretch 3, x-axis reflection, right 2, up 1. Four features .25 each; stretch/up-shift credited only.",
+        "(b): vertical \\(x=2\\); horizontal \\(y=1\\).",
+        "(c): \\((0,\\frac52),(1,4),(3,-2),(4,-\\frac12)\\). One .25 plotting deduction; shape retains credit despite later monotonicity answer.",
+        "(d): domain \\((-\\infty,2)\\cup(2,\\infty)\\); range \\((-\\infty,1)\\cup(1,\\infty)\\); x-intercept \\((5,0)\\), y-intercept \\((0,\\frac52)\\). Increasing separately on each domain interval, decreasing nowhere. Both distant ends approach 1. Six categories .5 each: domain/range/y-intercept full; direction .25 for correct left; x-intercept/end zero.",
         "(e): \\(-3/(x-2)+1=4\\Rightarrow x=1\\)."
       ],
       "components": [
@@ -537,20 +546,21 @@ window.practiceGradeReport = {
       ],
       "corrections": {
         "keep": "Keep asymptotes.",
-        "change": "Add (5,0), right-branch increasing label, both ends y=1, point (3,-2), full transformations.",
-        "check": "f(3)=-2,f(4)=-.5,f(5)=0 rises."
+        "change": "Add \\((5,0)\\), right-branch increasing label, both ends \\(y=1\\), point \\((3,-2)\\), full transformations.",
+        "check": "\\(f(3)=-2\\), \\(f(4)=-0.5\\), \\(f(5)=0\\) rises."
       }
     },
     {
       "id": 10,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-10.png","page":7,"label":"Original answer"}],
       "title": "Juice concentration",
       "earned": 4.5,
       "points": 8,
       "solution": [
-        "(a): C(0)=10/40=1/4=25%, initially 25% fruit juice. Calculation 0/1; limited interpretation .5/1. No additional juice is not no juice in pitcher.",
+        "(a): \\(C(0)=\\frac{10}{40}=\\frac14=25\\%\\), initially 25% fruit juice. Calculation 0/1; limited interpretation .5/1. No additional juice is not no juice in pitcher.",
         "(b): \\(C(20)=\\frac{10+20}{40+20}=\\frac{30}{60}=\\frac12=50\\%\\).",
         "(c): \\(0.7(40+x)=10+x\\Rightarrow18=.3x\\Rightarrow x=60\\) L.",
-        "(d): horizontal y=1, finite added juice remains below 100%; shorthand 'goes to 100%' not penalized."
+        "(d): horizontal \\(y=1\\), finite added juice remains below 100%; shorthand 'goes to 100%' not penalized."
       ],
       "components": [
         {
@@ -584,21 +594,22 @@ window.practiceGradeReport = {
       ],
       "corrections": {
         "keep": "Keep 60 L in (c).",
-        "change": "C(0)=25%, C(20)=50%.",
+        "change": "\\(C(0)=25\\%\\), \\(C(20)=50\\%\\).",
         "check": "Adding 20 adds to numerator and denominator; pitcher initially already contains juice."
       }
     },
     {
       "id": 11,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-11.png","page":8,"label":"Original answer"}],
       "title": "Cancellation/hole/graph",
       "earned": 8,
       "points": 8,
       "solution": [
         "(a): \\(\\frac{(x+3)(x-3)}{(x-3)(x+2)}\\).",
-        "(b): (3,6/5).",
-        "(c): x=-2.",
-        "(d): (-3,0),(0,3/2).",
-        "(e): \\(f(x)=1+\\frac1{x+2}, x\\ne-2,3\\); horizontal y=1."
+        "(b): \\((3,\\frac65)\\).",
+        "(c): \\(x=-2\\).",
+        "(d): \\((-3,0),(0,\\frac32)\\).",
+        "(e): \\(f(x)=1+\\frac1{x+2}, x\\ne-2,3\\); horizontal \\(y=1\\)."
       ],
       "components": [
         {
@@ -640,12 +651,13 @@ window.practiceGradeReport = {
     },
     {
       "id": 12,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-12.png","page":8,"label":"Original answer"}],
       "title": "Correct/construct rational functions",
       "earned": 8,
       "points": 8,
       "solution": [
-        "(a): \\(g(x)=\\frac{(x-5)(x+2)}{(x-5)(x+1)}=\\frac{x+2}{x+1}, x\\ne5,-1\\). Hole (5,7/6), only VA x=-1. Factorization 1, hole/VA distinction 1, hole coordinates 1, remaining asymptote conclusion 1.",
-        "(b): \\(\\frac{(x-2)(x+1)}{(x-4)(x+1)},x\\ne-1,4\\); hole (-1,3/5). Construction 3, height 1."
+        "(a): \\(g(x)=\\frac{(x-5)(x+2)}{(x-5)(x+1)}=\\frac{x+2}{x+1}, x\\ne5,-1\\). Hole \\((5,\\frac76)\\), only VA \\(x=-1\\). Factorization 1, hole/VA distinction 1, hole coordinates 1, remaining asymptote conclusion 1.",
+        "(b): \\(\\frac{(x-2)(x+1)}{(x-4)(x+1)},x\\ne-1,4\\); hole \\((-1,\\frac35)\\). Construction 3, height 1."
       ],
       "components": [
         {
@@ -666,11 +678,12 @@ window.practiceGradeReport = {
     },
     {
       "id": 13,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-13.png","page":9,"label":"Original answer"}],
       "title": "Classify asymptotes",
       "earned": 8,
       "points": 8,
       "solution": [
-        "(a): equal degrees, leading coefficient ratio 6/3=2.",
+        "(a): equal degrees, leading coefficient ratio \\(\\frac63=2\\).",
         "(b): lower numerator degree.",
         "(c): \\(\\frac{x^2-3x+5}{x-1}=x-2+\\frac3{x-1}\\). Division 2, line 1.",
         "(e): \\(x\\to-\\infty,f(x)\\to2; x\\to\\infty,f(x)\\to2\\)."
@@ -715,13 +728,14 @@ window.practiceGradeReport = {
     },
     {
       "id": 14,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-14.png","page":9,"label":"Original answer"}],
       "title": "Complete slant graph",
       "earned": 8,
       "points": 8,
       "solution": [
-        "(a): (x+3)(x-1), intercepts (-3,0),(1,0),(0,3/2).",
-        "(c): \\(f(x)=x+4+\\frac5{x-2}\\), slant y=x+4.",
-        "(d): left output -> -infinity, right -> infinity; \\(f(x)-(x+4)=5/(x-2)\\to0\\). No deduction for equivalent informal intent."
+        "(a): \\((x+3)(x-1)\\), intercepts \\((-3,0),(1,0),(0,\\frac32)\\).",
+        "(c): \\(f(x)=x+4+\\frac5{x-2}\\), slant \\(y=x+4\\).",
+        "(d): left output \\(\\to-\\infty\\), right \\(\\to\\infty\\); \\(f(x)-(x+4)=\\frac5{x-2}\\to0\\). No deduction for equivalent informal intent."
       ],
       "components": [
         {
@@ -763,13 +777,14 @@ window.practiceGradeReport = {
     },
     {
       "id": 15,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-15.png","page":10,"label":"Original answer"}],
       "title": "Construct/check/graph inverses",
       "earned": 5,
       "points": 8,
       "solution": [
-        "(a): \\(y=4x-7\\Rightarrow x=4y-7\\Rightarrow x+7=4y\\Rightarrow f^{-1}(x)=\\frac{x+7}{4}\\). At input 0 inverse returns 7/4, not 0.",
+        "(a): \\(y=4x-7\\Rightarrow x=4y-7\\Rightarrow x+7=4y\\Rightarrow f^{-1}(x)=\\frac{x+7}{4}\\). At input 0 inverse returns \\(\\frac74\\), not 0.",
         "(b): \\(f(g(x))=2(x/2+3)-6=x\\); \\(g(f(x))=(2x-6)/2+3=x\\).",
-        "(c): swapped pairs (3,-2),(0,-1),(-1,0),(0,1),(3,2). At prefilled inputs -2,-1,0,1,2 full outputs undefined,0,+/-1,+/-sqrt2,+/-sqrt3. Table/point relation .5/1; original graph .75/.75; inverse graph .75/.75; reflection line 0/.5. Correct graph retains full credit; evaluating prefilled inputs is not penalized."
+        "(c): swapped pairs \\((3,-2),(0,-1),(-1,0),(0,1),(3,2)\\). At prefilled inputs \\(-2,-1,0,1,2\\) full outputs undefined, \\(0,\\pm1,\\pm\\sqrt2,\\pm\\sqrt3\\). Table/point relation .5/1; original graph .75/.75; inverse graph .75/.75; reflection line 0/.5. Correct graph retains full credit; evaluating prefilled inputs is not penalized."
       ],
       "components": [
         {
@@ -803,12 +818,13 @@ window.practiceGradeReport = {
       ],
       "corrections": {
         "keep": "Keep other correct inverse work and both graph branches.",
-        "change": "Undo multiply 4/subtract 7 by add 7/divide 4. Include negative table outputs and add y=x.",
-        "check": "f(2)=1 and inverse(1)=2. (2,3)->(3,2),(-2,3)->(3,-2)."
+        "change": "Undo multiply 4/subtract 7 by add 7/divide 4. Include negative table outputs and add \\(y=x\\).",
+        "check": "\\(f(2)=1\\) and \\(f^{-1}(1)=2\\). \\((2,3)\\to(3,2)\\), \\((-2,3)\\to(3,-2)\\)."
       }
     },
     {
       "id": 16,
+      "evidence": [{"file":"assets/cumulative-final-practice-2026-11-21/kai-finals-nov21-question-16.png","page":10,"label":"Original answer"}],
       "title": "Temperature inverse",
       "earned": 8,
       "points": 8,

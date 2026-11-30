@@ -24,7 +24,7 @@ Pre-Calculus chart dates show `Scan` plus `scannedOn` where documented (Prep Tes
 
 Review checks: `node tests/assessment-2-mini-quiz-2026-11-10.test.js` and `npx playwright test assessment-2-mini-quiz-review --reporter=line`.
 
-The Fall 2026 dashboard also includes three text-only practice reports:
+The Fall 2026 dashboard also includes three practice reports:
 [Rational Functions Full Practice](reviews/rational-functions-practice-2026-11-12.html),
 reviewed November 12, **54/58 (93.1%)**;
 [Cumulative Final Practice](reviews/cumulative-final-practice-2026-11-21.html),
@@ -33,7 +33,9 @@ reviewed November 21, **113.75/128 (88.9%)**; and
 reviewed November 22, **92.75/100 (92.8% displayed)**. The rehearsal includes the
 corrected Q7 award, not the superseded 92.5 result. Each report preserves original
 component awards, worked reference answers and existing corrections, with a
-downloadable text-only PDF. The cumulative rubric is an FR equal-learning-target
+downloadable PDF. November 21 and 22 include all 36 original-answer crops beside
+their question assessments; November 12's original scan/photo still needs recovery.
+The cumulative rubric is an FR equal-learning-target
 diagnostic, not a printed teacher rubric; the rehearsal uses the owner-approved
 question/category weights with FR suballocations. No school letter grade or
 unaided mastery is inferred.
@@ -45,13 +47,22 @@ The wider dashboard shows the entire chart without scrolling. Labels retain
 readable sizing as the chart reflows; narrow screens use staggered dates.
 Each keyboard-focusable point exposes its score, source date and assessment type.
 Cards show one title, percentage, exact points, date and report link; full scoring
-explanations stay in the reports. These public examples use owner-approved
-text-only data; scans, handwriting images, identifying headers and private report
-binaries are excluded.
+explanations stay in the reports. The owner approved publication of matching
+original-answer crops with identifying headers excluded; full submissions remain
+separate from these question-level images.
 
 Checks: `node tests/practice-grade-reports.test.cjs`,
 `node tests/practice-grade-reports.browser.test.cjs`, and
 `node tests/dashboard-cards.browser.test.cjs`.
+
+All graded-assessment screens use the shared report standard in
+`shared/reports.css` and `shared/report-format.js`: a concise title/date/score,
+neutral text, and flat question sections with matching original-answer evidence
+beside concise corrections. No colored sidebars, score tiles or nested decorative
+cards. Worked solutions, question-score indexes and detailed scoring stay in
+expandable notes; printing expands them in a single-column layout. New practice reports
+reuse `shared/practice-report.js`, with the same bundled KaTeX math renderer and
+fonts as practice tests. Do not create another report-specific visual template.
 
 The [Prep Test 2 question proposal](reviews/prep-test-2-proposal.html) is a parent review companion: 10 questions, 100 points, and 70 minutes of work plus 5 minutes to check. Two polynomial sketch questions cover degrees 4 and 5 (22 points, 16 minutes), balanced with piecewise, transformation, algebraic composition, graph-reading, domain, applied cost-model, and square-root construction questions. It includes plain-language purposes, worked answers, and partial-credit rubrics, separate from the student copy.
 

@@ -68,16 +68,17 @@
 }
 </style>
 <link rel="stylesheet" href="../shared/reports.css">
+<script defer src="../shared/report-format.js"></script>
 </head>
 <body class="mcm-report">
 <main class="review-container" id="report">
 <a href="../index.html" class="back-link">&larr; Back to Dashboard</a>
 <header class="review-header">
   <h1>Assessment 2 Mini Quiz (Practice Review)</h1>
-  <p class="meta">Precalculus | Reviewed November 10, 2026 (Pacific) | Assessment date and elapsed time unknown</p>
+  <p class="meta">Reviewed November 10, 2026</p>
 </header>
 <section class="summary-card" aria-labelledby="score-heading">
-  <h2 id="score-heading">Practice score - original 100-point rubric</h2>
+  <h2 id="score-heading">Awarded total</h2>
   <div class="score-big" id="score"></div>
   <p><strong>FR practice scoring, not teacher-awarded marks or an official course grade.</strong> All five questions and all six printed pages were reviewed against the original v2.0.3 parent key. Partial credit is explained component by component below.</p>
   <p class="note">This is separate from the historical teacher Assessment 2 total of 26.75/58. The review date is not an assessment date. The printed time target is not an observed duration. No scans or photos are published.</p>
@@ -91,15 +92,16 @@
   <h2 id="takeaways-heading">What this work shows and what to practice next</h2>
   <ul id="takeaways"></ul>
 </section>
-<section aria-labelledby="questions-heading">
+<details class="scores-details">
+  <summary>Scores and details</summary>
   <h2 id="questions-heading">Question summary</h2>
   <div class="table-wrap" role="region" tabindex="0" aria-label="Question scores; scroll horizontally on narrow screens">
-    <table class="overview-table">
-      <thead><tr><th scope="col">Question</th><th scope="col">Focus</th><th scope="col">Source page</th><th scope="col">Practice points</th></tr></thead>
+    <table class="overview-table question-summary">
+      <thead><tr><th scope="col">Q</th><th scope="col">Focus</th><th scope="col">Pages</th><th scope="col">Points</th></tr></thead>
       <tbody id="questionSummary"></tbody>
     </table>
   </div>
-</section>
+</details>
 <div id="questions"></div>
 <section class="notes-card" aria-labelledby="notes-heading">
   <h2 id="notes-heading">Scoring, source and uncertainty notes</h2>
@@ -134,7 +136,7 @@ window.addEventListener('DOMContentLoaded', function () {
   const possible = sum(data.questions, 'points');
   const score = document.getElementById('score');
   score.append(document.createTextNode(String(earned)));
-  score.append(element('span', '/' + possible + ' (' + (earned / possible * 100).toFixed(1) + '%)', 'denom'));
+  score.append(element('span', ' / ' + possible + ' \u00b7 ' + (earned / possible * 100).toFixed(1) + '%', 'denom'));
   data.sections.forEach(section => {
     const questions = data.questions.filter(question => section.questionIds.includes(question.id));
     const card = element('div', undefined, 'section-box');
@@ -156,23 +158,29 @@ window.addEventListener('DOMContentLoaded', function () {
     const card = element('section', undefined, 'question-card');
     card.id = 'question-' + question.id;
     card.setAttribute('aria-labelledby', 'heading-' + question.id);
-    const header = element('div', undefined, 'question-header');
+    const header = element('div', undefined, 'question-heading');
     const heading = element('h2', 'Q' + question.id + '. ' + question.title);
     heading.id = 'heading-' + question.id;
     header.append(heading, element('span', question.earned + '/' + question.points, 'question-score'));
     card.append(header, element('p', 'Submitted printed page' + (question.pages.length > 1 ? 's ' : ' ') + question.pages.join(', '), 'note'),
       element('p', question.problem));
-    const grid = element('div', undefined, 'answer-grid');
-    const work = element('div', undefined, 'answer-box');
-    work.append(element('h3', 'Visible work - text transcription'), element('p', question.answer));
-    const reference = element('div', undefined, 'answer-box reference-box');
-    reference.append(element('h3', 'Reference solution'));
+    const grid = element('div', undefined, 'question-layout');
+    const work = element('div', undefined, 'question-work');
+    work.append(element('h3', "Kai's original answer"),
+      element('p', 'Original answer image unavailable', 'note evidence-unavailable'));
+    const assessment = element('div', undefined, 'question-assessment');
+    assessment.append(element('p', question.coaching, 'coaching'));
+    const reference = element('details', undefined, 'worked-solution');
+    reference.append(element('summary', 'Worked solution'),
+      element('h3', 'Recorded work'), element('p', question.answer),
+      element('h3', 'Reference solution'));
     question.solution.forEach(step => reference.append(element('p', step)));
-    grid.append(work, reference);
+    assessment.append(reference);
+    grid.append(work, assessment);
     card.append(grid);
     const details = element('details');
-    details.open = true;
-    details.append(element('summary', 'Original rubric and explained partial credit'));
+    details.open = false;
+    details.append(element('summary', 'Detailed scoring'));
     const wrap = element('div', undefined, 'table-wrap');
     wrap.tabIndex = 0;
     wrap.setAttribute('role', 'region');
@@ -180,7 +188,7 @@ window.addEventListener('DOMContentLoaded', function () {
     const table = element('table', undefined, 'rubric-table');
     const thead = element('thead');
     const titles = element('tr');
-    ['Original component', 'Practice points', 'Reason for this award'].forEach(text => {
+    ['Component', 'Award', 'Reason'].forEach(text => {
       const th = element('th', text);
       th.scope = 'col';
       titles.append(th);
@@ -197,7 +205,7 @@ window.addEventListener('DOMContentLoaded', function () {
     table.append(thead, tbody);
     wrap.append(table);
     details.append(wrap);
-    card.append(details, element('p', question.coaching, 'coaching'));
+    assessment.append(details);
     document.getElementById('questions').append(card);
   });
   data.takeaways.forEach(note => document.getElementById('takeaways').append(element('li', note)));

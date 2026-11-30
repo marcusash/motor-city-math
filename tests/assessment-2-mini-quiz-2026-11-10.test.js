@@ -97,11 +97,12 @@ const renderer = Array.from(html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))
 vm.runInNewContext(renderer, context);
 const descend = item => [item, ...item.children.flatMap(descend)];
 assert.equal(nodes.score.children[0].textContent, '65.5');
-assert.equal(nodes.score.children[1].textContent, '/100 (65.5%)');
+assert.equal(nodes.score.children[1].textContent, ' / 100 \u00b7 65.5%');
 assert.equal(nodes.questionSummary.children.length, 5);
 assert.equal(nodes.sectionsSummary.children.length, 4);
 assert.equal(nodes.questions.children.length, 5);
-assert.equal(descend(nodes.questions).filter(item => item.tag === 'details' && item.open).length, 5);
+assert.equal(descend(nodes.questions).filter(item => item.tag === 'details').length, 10);
+assert.equal(descend(nodes.questions).filter(item => item.tag === 'details' && item.open).length, 0);
 assert.equal(descend(nodes.questions).filter(item => item.tag === 'tbody').reduce((n, item) => n + item.children.length, 0), 33);
 assert.ok(handlers.beforeprint && handlers.afterprint);
 const missing = { ...context, window: { addEventListener: (_, callback) => callback() } };
