@@ -140,10 +140,15 @@ Finish with a short checklist based on the actual errors, not generic advice.
 - All graded assessments use `shared/reports.css` and `shared/report-format.js`.
   Reuse this standard rather than inventing per-report colors, headings or layouts.
   The approved baseline is `reviews/assessment-2-rational-functions-grade.html`:
-  concise title/date/score, then each question with actual work beside its grading.
+  concise title/date/score, then flat question sections with actual work beside grading.
+  Use the existing MCM tokens, quiet neutral rules and purposeful link/focus color,
+  not score tiles, bordered question cards or nested decorative panels.
   Keep detailed rubric/source caveats in expandable notes. Use neutral text and
-  uniform neutral outlines. No colored sidebars or status-colored cards;
+  neutral separators. No colored sidebars or status-colored cards;
   exact scores communicate the result.
+  Show concise corrections first; retain worked solutions, scoring components
+  and the question-score index in collapsed disclosures. Expand all disclosures
+  for print and use one column for readable evidence and assessments on paper.
 - New structured practice records use `shared/practice-report.js`. Store exact
   awards/components, worked LaTeX and `Keep / Change / Check` in the data file.
   Use the bundled `shared/katex/` renderer and fonts, as practice tests do.

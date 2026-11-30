@@ -8,6 +8,19 @@
         return node;
     }
 
+    var collapsed;
+    window.addEventListener('beforeprint', function () {
+        if (collapsed !== undefined) return;
+        var root = document.querySelector('body.mcm-report');
+        if (!root) return;
+        collapsed = Array.from(root.querySelectorAll('details')).filter(function (detail) { return !detail.open; });
+        collapsed.forEach(function (detail) { detail.open = true; });
+    });
+    window.addEventListener('afterprint', function () {
+        (collapsed || []).forEach(function (detail) { detail.open = false; });
+        collapsed = undefined;
+    });
+
     window.addEventListener('DOMContentLoaded', function () {
         var root = document.querySelector('body.mcm-report');
         if (!root) return;
@@ -26,16 +39,36 @@
             var subtitle = header.nextElementSibling;
             if (subtitle && subtitle.matches('.subtitle,.meta')) header.append(subtitle);
         }
-        root.querySelectorAll('.summary-card').forEach(function (card) {
-            var paragraphs = Array.from(card.children).filter(function (child) {
-                return child.matches('p');
+        var summary = root.querySelector('.summary-card,.score-row,.score-banner');
+        if (summary) {
+            var notes = root.querySelector('details.notes-card.report-context');
+            if (!notes) {
+                notes = element('details', undefined, 'notes-card report-context');
+                notes.append(element('summary', 'Scoring and source notes'));
+            }
+            root.querySelectorAll('.summary-card > p,.summary-card > .standards-grid').forEach(function (node) {
+                notes.append(node);
             });
-            if (!paragraphs.length) return;
-            var notes = element('details', undefined, 'report-context');
-            notes.append(element('summary', 'Scoring notes'));
-            paragraphs.forEach(function (paragraph) { notes.append(paragraph); });
-            card.append(notes);
-        });
+            root.querySelectorAll('.notes-card').forEach(function (card) {
+                if (card === notes) return;
+                Array.from(card.children).forEach(function (child) {
+                    if (!child.matches('h2,summary')) notes.append(child);
+                });
+                card.remove();
+            });
+            root.querySelectorAll('.standards-grid,.sections-row,.section-row,.highlight-box,.critical-banner,.banner,.pattern-callout').forEach(function (node) {
+                if (!node.closest('.q-card,.question-card,.scores-details') && !notes.contains(node)) notes.append(node);
+            });
+            if (summary.matches('.score-row,.score-banner')) {
+                Array.from(summary.children).slice(1).forEach(function (node) { notes.append(node); });
+            }
+            var label = summary.querySelector(':scope > h2');
+            if (label) {
+                label.classList.add('score-label');
+                if (/teacher/i.test(label.textContent)) label.textContent = 'Teacher-awarded total';
+            }
+            summary.after(notes);
+        }
         root.querySelectorAll('#sections .table-wrap').forEach(function (wrap) {
             var table = wrap.querySelector('table');
             if (!table || table.querySelectorAll('thead th').length !== 5) return;
@@ -47,21 +80,50 @@
                 var status = badge && badge.classList.contains('correct') ? 'correct' :
                     badge && (badge.classList.contains('zero') || badge.classList.contains('incorrect')) ? 'incorrect' : 'partial';
                 var card = element('article', undefined, 'q-card ' + status);
-                card.append(element('h2', 'Q' + cells[0].textContent.trim()));
-                card.append(element('p', cells[4].textContent.trim(), 'question-score'));
+                var questionHeader = element('div', undefined, 'question-heading');
+                questionHeader.append(element('h2', 'Q' + cells[0].textContent.trim()),
+                    element('p', cells[4].textContent.trim(), 'question-score'));
+                card.append(questionHeader);
+                var prompt = cells[1].firstChild;
+                if (prompt && prompt.nodeType === 3) card.append(element('p', prompt.textContent, 'q-problem'));
                 var layout = element('div', undefined, 'question-layout');
                 var work = element('div', undefined, 'question-work');
-                work.append(element('h3', "Kai's work"));
-                work.append.apply(work, Array.from(cells[2].childNodes));
+                work.append(element('h3', "Kai's visible work"));
+                var recorded = element('details');
+                recorded.append(element('summary', 'Recorded work'));
+                Array.from(cells[2].childNodes).forEach(function (node) {
+                    if (node.nodeType === 3) recorded.append(element('p', node.textContent));
+                    else work.append(node);
+                });
+                if (recorded.children.length > 1) work.append(recorded);
                 var assessment = element('div', undefined, 'question-assessment');
-                assessment.append(element('h3', 'Question and grading'));
-                assessment.append.apply(assessment, Array.from(cells[1].childNodes));
+                Array.from(cells[1].childNodes).forEach(function (node) {
+                    if (node.nodeType !== 3) assessment.append(node);
+                });
                 assessment.append.apply(assessment, Array.from(cells[3].childNodes));
+                assessment.querySelectorAll('.badge').forEach(function (badge) {
+                    if (/^(Full credit|Partial credit|Zero awarded)$/.test(badge.textContent.trim())) badge.remove();
+                });
                 layout.append(work, assessment);
                 card.append(layout);
                 cards.append(card);
             });
             wrap.replaceWith(cards);
+        });
+        root.querySelectorAll('.q-card,.question-card').forEach(function (card) {
+            var title = card.querySelector(':scope > h2');
+            var score = card.querySelector(':scope > .question-score');
+            if (title && score) {
+                var heading = element('div', undefined, 'question-heading');
+                title.before(heading);
+                heading.append(title, score);
+            }
+            if (!card.querySelector('img')) {
+                var work = card.querySelector('.question-work') || card;
+                if (!work.querySelector('.evidence-unavailable')) {
+                    work.append(element('p', 'Original answer image unavailable', 'note evidence-unavailable'));
+                }
+            }
         });
         root.querySelectorAll('details').forEach(function (details) {
             if (details.querySelector('img.source-image')) details.open = true;
@@ -69,15 +131,19 @@
         root.querySelectorAll('img').forEach(function (image) {
             image.loading = 'eager';
         });
-        if (typeof renderMathInElement === 'function') {
-            renderMathInElement(root, {
-                delimiters: [
-                    { left: '\\(', right: '\\)', display: false },
-                    { left: '\\[', right: '\\]', display: true }
-                ],
-                throwOnError: true,
-                trust: false
-            });
+        if (typeof renderMathInElement !== 'function') {
+            var error = element('p', 'Equation formatting unavailable.', 'report-error');
+            error.setAttribute('role', 'alert');
+            root.prepend(error);
+            throw new Error('Math renderer did not load.');
         }
+        renderMathInElement(root, {
+            delimiters: [
+                { left: '\\(', right: '\\)', display: false },
+                { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: true,
+            trust: false
+        });
     });
 }());

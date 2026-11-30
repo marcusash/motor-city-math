@@ -36,7 +36,7 @@ body.mcm-report {
     --accent: var(--accent-blue);
     --link: var(--accent-blue);
     margin: 0 auto;
-    padding: 24px 16px 48px;
+    padding: 24px 24px 48px;
     max-width: 1100px;
     min-width: 0;
     background: var(--bg-page);
@@ -64,34 +64,42 @@ body.mcm-report {
     border-bottom: 1px solid var(--border-default); border-image: none;
 }
 .mcm-report .review-header::after { display: none; }
-.mcm-report :is(a, summary) { color: var(--accent-blue); }
+.mcm-report a { color: var(--accent-blue); text-decoration: underline; }
 .mcm-report :is(a, summary):focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
 .mcm-report :is(.back-link, .back) {
     display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 12px;
-    color: var(--accent-blue); font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+    color: var(--accent-blue); font-size: var(--text-sm); font-weight: 600; text-decoration: underline;
 }
 .mcm-report :is(.back-link, .back):hover { text-decoration: underline; }
-.mcm-report :is(.summary-card, .notes-card, .q-card, .question-card, .section-card, .score-pill, .score-card, .card, article) {
-    background: var(--bg-card); border-color: var(--border-default); border-radius: var(--fd-r, 10px); box-shadow: none;
+.mcm-report :is(.summary-card, .notes-card, .q-card, .question-card, .section-card, .section-box, .score-pill, .score-card, .card, article) {
+    background: transparent; border: 0; border-radius: 0; box-shadow: none;
 }
 .mcm-report :is(.summary-card, .notes-card) {
-    border: 1px solid var(--border-default); padding: 16px; margin: 16px 0;
+    padding: 0; margin: 16px 0;
 }
 .mcm-report :is(.summary-card, .notes-card) h2 { margin: 0 0 8px; }
 .mcm-report p { margin: 8px 0; }
 .mcm-report ul { padding-left: 24px; }
 .mcm-report li { margin: 4px 0; }
 .mcm-report :is(.score-big, .score-pill .value, .score-card .value) {
-    font-size: 2rem; font-weight: 800; line-height: 1.2;
+    font-size: 1.25rem; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
 .mcm-report :is(.score-big, .score-card .value) { color: var(--text-primary); }
+.mcm-report .score-big { display: inline-block; }
+.mcm-report .score-label { display: inline-block; margin-right: 16px; font-size: 14px; }
+.mcm-report .summary-card .score-label { text-transform: none; letter-spacing: normal; font-weight: 400; }
+.mcm-report .review-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 8px; }
+.mcm-report .review-actions button {
+    font: inherit; color: var(--accent-blue); background: transparent; border: 0;
+    padding: 8px 0; text-decoration: underline; cursor: pointer;
+}
 .mcm-report :is(.denom, .score-big .denom, .score-pct) { font-size: var(--text-base); color: var(--text-secondary); }
 .mcm-report :is(.standards-grid, .section-row, .sections-row, .score-banner, .score-row) {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
     gap: 8px; margin: 16px 0;
 }
 .mcm-report .std-box {
-    background: var(--bg-page); border: 1px solid var(--border-default); border-radius: 6px; padding: 12px;
+    background: transparent; border: 0; padding: 0;
 }
 .mcm-report :is(.std-label, .std-box .std-label, .score-pill .label, .score-card .label) {
     font-size: var(--text-sm); color: var(--text-secondary); text-transform: none; letter-spacing: normal;
@@ -99,9 +107,9 @@ body.mcm-report {
 .mcm-report :is(.std-grade, .std-box .std-grade, .section-card .section-score, .section-card .score) {
     font-size: var(--text-lg); font-weight: 700;
 }
-.mcm-report :is(.section-card, .score-pill, .score-card) { min-width: 0; padding: 12px; text-align: left; }
+.mcm-report :is(.section-card, .section-box, .score-pill, .score-card) { min-width: 0; padding: 0; text-align: left; }
 .mcm-report :is(.section-title, h2.section-label) { margin: 24px 0 8px; }
-.mcm-report .q-card { padding: 16px; margin-bottom: 12px; }
+.mcm-report .q-card { padding: 0 0 24px; margin: 24px 0; }
 .mcm-report :is(.q-header, .q-problem) { margin-bottom: 8px; }
 .mcm-report .q-header { flex-wrap: wrap; }
 .mcm-report .parts-list li { display: block; }
@@ -131,7 +139,7 @@ body.mcm-report {
 .mcm-report .badge.incorrect { background: var(--color-incorrect-bg); color: var(--color-incorrect); }
 .mcm-report .badge:is(.skipped, .zero) { background: var(--bg-highlight); color: var(--text-secondary); }
 .mcm-report details { margin-top: 8px; }
-.mcm-report summary { cursor: pointer; min-height: 32px; padding: 4px 0; }
+.mcm-report summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
 .mcm-report .source-image { display: block; max-width: 100%; height: auto; margin: 12px auto; }
 .mcm-report .score-cell { white-space: nowrap; }
 .mcm-report .footer-note { margin-top: 24px; }
@@ -151,18 +159,20 @@ body.mcm-report {
     .score-pct, .label, .std-label, figcaption, .footer-note) {
     color: var(--text-secondary) !important;
 }
-.mcm-report :is(a, summary) { color: var(--accent-blue) !important; }
+.mcm-report a { color: var(--accent-blue) !important; }
+.mcm-report summary { color: var(--text-primary) !important; }
 .mcm-report :is(.correct, .partial, .incorrect, .reference-box, .answer-box,
     .error-note, .coaching-note, .teacher-note, .pattern-callout, .highlight-box,
     .critical-banner, .banner, .coaching, .blank-note) {
-    color: var(--text-primary); background: var(--bg-input); border-color: var(--border-default);
+    color: var(--text-primary); background: transparent; border-color: var(--border-default);
 }
 .mcm-report :is(.q-card, .question-card, .error-item) {
-    background: var(--bg-card); border: 1px solid var(--border-default);
+    background: transparent; border: 0; border-bottom: 1px solid var(--border-default); border-radius: 0;
+    padding: 0 0 24px; margin: 24px 0;
 }
 .mcm-report :is(.error-note, .coaching-note, .teacher-note, .analysis,
     .banner, .pattern-callout, .reference-box, .highlight-box, .critical-banner, .blank-note) {
-    border: 1px solid var(--border-default);
+    border: 0; background: transparent; border-radius: 0; padding: 0;
 }
 .mcm-report :is(h2, h3, th, .section-title, .section-label) {
     text-transform: none; letter-spacing: normal;
@@ -170,10 +180,15 @@ body.mcm-report {
 .mcm-report :is(h2, h3) { font-weight: 700; }
 .mcm-report .q-card h2 { margin: 0 0 8px; font-size: var(--text-lg); }
 .mcm-report .q-card h3 { margin: 16px 0 8px; font-size: var(--text-base); }
+.mcm-report .question-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
+.mcm-report .question-heading h2 { flex: 1 1 18rem; min-width: 0; font-size: 20px; line-height: 1.3; }
+.mcm-report :is(.question-score, .q-header .pts, .q-header .q-num) { font-size: 20px; }
+.mcm-report .question-score { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mcm-report :is(.answer-box, .error-note, .coaching-note, .teacher-note, .coaching) {
-    padding: 12px 16px; border-radius: 6px; line-height: 1.65;
+    padding: 0; border-radius: 0; line-height: 1.5;
 }
 .mcm-report .answer-box { padding: 0; border: 0; background: transparent; }
+.mcm-report .coaching { border: 0; }
 .mcm-report :is(.katex, .katex *) { color: inherit !important; }
 .mcm-report .katex { font-size: 1.05em; }
 .mcm-report .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
@@ -185,22 +200,26 @@ body.mcm-report {
 .mcm-report .rubric-table :is(th, td):first-child { min-width: 8rem; }
 .mcm-report .rubric-table td:nth-child(3) { min-width: 16rem; }
 .mcm-report .question-summary { table-layout: fixed; }
+.mcm-report .overview-table { min-width: 0; }
 .mcm-report .question-summary :is(th, td):first-child { width: 12%; }
 .mcm-report .question-summary :is(th, td):last-child { width: 22%; }
 .mcm-report .question-summary :is(th, td):is(:first-child, :last-child) { white-space: nowrap; overflow-wrap: normal; }
 .mcm-report .question-layout {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
 }
 .mcm-report :is(.question-work, .question-assessment) { min-width: 0; overflow-wrap: anywhere; }
 .mcm-report .question-work figure { margin: 12px 0; }
 .mcm-report .question-score { font-weight: 700; }
 .mcm-report .question-work .source-image { width: 100%; }
+.mcm-report figcaption { font-size: 14px; line-height: 1.4; }
 .mcm-report .notes-card.report-context { margin-top: 24px; }
+@media (max-width: 799px) {
+    .mcm-report .question-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
 @media (max-width: 600px) {
-    body.mcm-report { padding: 16px 12px 32px; }
+    body.mcm-report { padding: 16px 16px 32px; }
     .mcm-report :is(.answer-grid, .error-item .comparison) { grid-template-columns: minmax(0, 1fr); }
-    .mcm-report :is(.q-card, .question-card, .summary-card, .notes-card, .card, article) { padding: 12px; }
-    .mcm-report .question-layout { grid-template-columns: minmax(0, 1fr); }
+    .mcm-report :is(.summary-card, .notes-card, .card) { padding: 0; }
     .mcm-report :is(th, td) { padding: 8px 6px; }
     .mcm-report .rubric-table { table-layout: fixed; }
     .mcm-report .rubric-table :is(th, td):nth-child(n) { min-width: 0; }
@@ -208,6 +227,7 @@ body.mcm-report {
     .mcm-report .rubric-table :is(th, td):first-child { width: 28%; }
 }
 @media print {
+    @page { size: Letter; margin: 0.6in; }
     body.mcm-report {
         color-scheme: light;
         --bg-page: white; --bg-card: white; --bg-highlight: #F4F5F9;
@@ -221,7 +241,7 @@ body.mcm-report {
         max-width: none; padding: 0; min-height: 0;
     }
     .mcm-report :is(.back-link, .back) { display: none; }
-    .mcm-report .table-wrap { overflow: visible; border: 0; }
+    .mcm-report .table-wrap { overflow: visible; border: 0; margin-bottom: 0; }
     .mcm-report .table-wrap td:nth-child(n) { min-width: 0; }
     .mcm-report :is(th, td) { min-width: 0; overflow-wrap: anywhere; }
     .mcm-report tr { break-inside: avoid; }
@@ -230,4 +250,12 @@ body.mcm-report {
     .mcm-report .report-context::details-content { content-visibility: visible; }
     .mcm-report .rubric-table :is(th, td):nth-child(n) { min-width: 0; }
     .mcm-report .katex-display { overflow: visible; }
+    .mcm-report .question-layout { grid-template-columns: minmax(0, 1fr); }
+    .mcm-report :is(h1, h2, h3, .question-heading) { break-after: avoid; }
+    .mcm-report :is(figure, .question-heading) { break-inside: avoid; }
+    .mcm-report :is(.q-card, .question-card, .error-item) { break-inside: auto; }
+    .mcm-report :is(.q-card, .question-card, .error-item):last-child {
+        border-bottom: 0; padding-bottom: 0; margin-bottom: 0;
+    }
+    .mcm-report .review-actions { display: none; }
 }

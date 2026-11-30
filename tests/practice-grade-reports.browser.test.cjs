@@ -3,18 +3,44 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const http = require('node:http');
+const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname,'..');
 const names = ['rational-functions-practice-2026-11-12','cumulative-final-practice-2026-11-21','final-rehearsal-2026-11-22'];
-const expected = ['54/58 (93.1%)','113.75/128 (88.9%)','92.75/100 (92.8%)'];
+const expected = ['54 / 58 \u00b7 93.1%','113.75 / 128 \u00b7 88.9%','92.75 / 100 \u00b7 92.8%'];
+async function exportPdf(page, name) {
+    const destination=path.join(root,'reviews',name+'.pdf');
+    const temporary=destination+'.tmp';
+    try {
+        await page.pdf({path:temporary,preferCSSPageSize:true,printBackground:true});
+        for(let attempt=0; ; attempt++){
+            try{
+                await fs.rename(temporary,destination);
+                break;
+            } catch(error){
+                if(process.platform!=='win32' || !['EPERM','EBUSY'].includes(error.code) || attempt>=5)throw error;
+                console.warn('PDF replacement temporarily locked; retrying:',destination,error.code);
+                await delay(250*(attempt+1));
+            }
+        }
+    } finally {
+        await fs.rm(temporary,{force:true});
+    }
+}
 test('reports and dashboard retain exact awards, readable mobile/print layout and source navigation', {timeout:180000}, async()=>{
     const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
     const server=http.createServer(async(req,res)=>{
         const pathname=new URL(req.url,'http://localhost').pathname;
         const file=path.resolve(root,'.'+decodeURIComponent(pathname==='/'?'/index.html':pathname));
         if(!file.startsWith(root+path.sep)) return res.writeHead(403).end();
-        try{res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(await fs.readFile(file));}
-        catch(error){res.writeHead(error.code==='ENOENT'?404:500).end();}
+        try{
+            const content=await fs.readFile(file);
+            res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+            res.end(content);
+        } catch(error){
+            if(error.code!=='ENOENT')console.error('Report audit file read failed:',file,error);
+            res.writeHead(error.code==='ENOENT'?404:500).end();
+        }
     });
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const base='http://127.0.0.1:'+server.address().port;
@@ -34,7 +60,8 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
             assert.equal(await page.locator('iframe,embed,.katex-error').count(),0);
             assert.equal(await page.locator('img.source-image').count(),[0,16,20][index]);
             await page.locator('img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
-            assert.equal(await page.locator('.question-work').count(),[0,16,14][index]);
+            assert.equal(await page.locator('.question-work').count(),[13,16,14][index]);
+            assert.equal(await page.locator('.evidence-unavailable').count(),[13,0,0][index]);
             if(index>0){
                 const sideBySide=await page.locator('.question-layout').first().evaluate(el=>{
                     const work=el.querySelector('.question-work').getBoundingClientRect();
@@ -49,7 +76,12 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
                 await page.setViewportSize({width,height:1000});
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' page overflow');
                 const summary=page.locator('.question-summary');
-                assert.equal(await summary.evaluate(el=>el.parentElement.scrollWidth<=el.parentElement.clientWidth),true,name+' question scores fit without scrolling');
+                assert.equal(await summary.evaluate(el=>{
+                    const details=el.closest('details'),open=details.open;
+                    details.open=true;
+                    const fits=el.parentElement.scrollWidth<=el.parentElement.clientWidth;
+                    details.open=open;return fits;
+                }),true,name+' question scores fit without scrolling');
                 if(process.env.MCM_REPORT_EVIDENCE){
                     await fs.mkdir(process.env.MCM_REPORT_EVIDENCE,{recursive:true});
                     await page.screenshot({path:path.join(process.env.MCM_REPORT_EVIDENCE,name+'-'+width+'.png'),fullPage:true});
@@ -59,10 +91,12 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
             await first.evaluate(detail=>{detail.open=false;});
             await page.emulateMedia({media:'print'});
             await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
-            assert.equal(await page.locator('details[open]').count(),[14,17,15][index]);
+            assert.equal(await page.locator('details[open]').count(),[28,34,30][index]);
             assert.equal(await page.locator('.review-actions').isVisible(),false);
+            assert.equal(await page.locator('article').last().evaluate(el=>
+                getComputedStyle(el).borderBottomWidth),'0px',name+' no trailing rule on an empty print page');
             if(process.env.MCM_GENERATE_REPORT_PDFS==='1'){
-                await page.pdf({path:path.join(root,'reviews',name+'.pdf'),preferCSSPageSize:true,printBackground:true});
+                await exportPdf(page,name);
             }
             await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
             assert.equal(await first.evaluate(detail=>detail.open),false);
@@ -86,13 +120,16 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
                 cards.map(card=>{
                     const style=getComputedStyle(card);
                     return {left:style.borderLeftWidth,right:style.borderRightWidth,
-                        leftColor:style.borderLeftColor,rightColor:style.borderRightColor};
+                        radius:style.borderRadius,background:style.backgroundColor};
                 }));
-            assert.ok(borders.every(border=>border.left===border.right && border.leftColor===border.rightColor),
-                name+' uses uniform outlines without status sidebars');
+            assert.ok(borders.every(border=>border.left==='0px' && border.right==='0px' &&
+                border.radius==='0px' && border.background==='rgba(0, 0, 0, 0)'),
+                name+' is a flat grading sheet, not bordered cards');
             const answerBorders=await page.locator('.answer-box').evaluateAll(boxes=>
                 boxes.map(box=>getComputedStyle(box).borderLeftWidth));
             assert.ok(answerBorders.every(width=>width==='0px'),name+' worked answers have no decorative bars');
+            assert.ok(await page.locator('summary').evaluateAll(summaries=>summaries.every(el=>
+                Number.parseFloat(getComputedStyle(el).minHeight)>=44)),name+' disclosures have usable touch targets');
             const typography=await page.evaluate(()=>{
                 const primary=getComputedStyle(document.body).getPropertyValue('--text-primary').trim();
                 const sample=document.createElement('span');
@@ -120,14 +157,24 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
                     assert.equal(await award.evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap');
                 }
             }
-            for(const width of [1280,390,320]){
+            for(const width of [1280,750,390,320]){
                 await page.setViewportSize({width,height:1000});
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' '+width+'px page overflow');
-                const oversized=await page.locator('.katex-display').evaluateAll(elements=>elements
-                    .filter(el=>el.getBoundingClientRect().width>0 && el.scrollWidth>el.clientWidth+1)
-                    .map(el=>el.querySelector('annotation').textContent));
+                const oversized=await page.evaluate(()=>{
+                    const closed=[...document.querySelectorAll('details')].filter(detail=>!detail.open);
+                    closed.forEach(detail=>{detail.open=true;});
+                    const formulas=[...document.querySelectorAll('.katex-display')]
+                        .filter(el=>el.getBoundingClientRect().width>0 && el.scrollWidth>el.clientWidth+1)
+                        .map(el=>el.querySelector('annotation').textContent);
+                    closed.forEach(detail=>{detail.open=false;});return formulas;
+                });
                 if(oversized.length)equationOverflow.push({name,width,formulas:oversized});
-                if(process.env.MCM_REPORT_EVIDENCE && width!==390){
+                if(width===750){
+                    assert.ok(await page.locator('.question-layout').evaluateAll(layouts=>layouts.every(el=>
+                        getComputedStyle(el).gridTemplateColumns.split(' ').length===1)),
+                        name+' evidence stacks on medium screens');
+                }
+                if(process.env.MCM_REPORT_EVIDENCE && [1280,320].includes(width)){
                     await page.screenshot({path:path.join(process.env.MCM_REPORT_EVIDENCE,'standard-'+name.replace('.html','')+'-'+width+'.png'),fullPage:true});
                     await page.screenshot({path:path.join(process.env.MCM_REPORT_EVIDENCE,'header-'+name.replace('.html','')+'-'+width+'.png')});
                     await page.locator('.q-card,.question-card').first().screenshot({
@@ -137,13 +184,18 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
                 }
             }
             await page.emulateMedia({media:'print'});
+            const closedDetails=await page.locator('details:not([open])').count();
+            await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
+            assert.equal(await page.locator('details:not([open])').count(),0,name+' prints all solutions and scoring');
+            assert.ok(await page.locator('.question-layout').evaluateAll(layouts=>layouts.every(el=>
+                getComputedStyle(el).gridTemplateColumns.split(' ').length===1)),name+' prints evidence in one readable column');
             assert.equal(await page.locator('.back-link').first().isVisible(),false,name+' hides screen navigation in print');
             assert.equal(await page.locator('h1').evaluate(el=>getComputedStyle(el).color),'rgb(0, 0, 0)',name+' print text is neutral');
             if(process.env.MCM_GENERATE_REPORT_PDFS==='1' && name==='assessment-2-mini-quiz-2026-11-10.html'){
-                await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
-                await page.pdf({path:path.join(root,'reviews','assessment-2-mini-quiz-2026-11-10.pdf'),preferCSSPageSize:true,printBackground:true});
-                await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
+                await exportPdf(page,'assessment-2-mini-quiz-2026-11-10');
             }
+            await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
+            assert.equal(await page.locator('details:not([open])').count(),closedDetails,name+' restores disclosure state after print');
             await page.emulateMedia({media:'screen'});
         }
         for(const colorScheme of ['light','dark']){
@@ -210,6 +262,13 @@ test('reports and dashboard retain exact awards, readable mobile/print layout an
         }
         assert.deepEqual(equationOverflow,[],'Display equations fit without hidden or scrolling terms');
         assert.deepEqual(errors,[]);
+        page.removeAllListeners('pageerror');
+        const formattingErrors=[];
+        page.on('pageerror',error=>formattingErrors.push(error.message));
+        await page.route('**/shared/katex/auto-render.min.js',route=>route.abort());
+        await page.goto(base+'/reviews/assessment-2-rational-functions-grade.html');
+        assert.equal(await page.locator('.report-error[role="alert"]').textContent(),'Equation formatting unavailable.');
+        assert.deepEqual(formattingErrors,['Math renderer did not load.']);
     }finally{
         if(browser)await browser.close();
         await new Promise(resolve=>server.close(resolve));

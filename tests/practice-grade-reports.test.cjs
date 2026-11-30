@@ -30,6 +30,7 @@ function report(name) {
         window: { addEventListener: (event, callback) => { events[event] = callback; } },
         document: {
             getElementById: id => nodes[id] || (nodes[id] = node('div')),
+            querySelector: () => nodes.report,
             createElement: tag => node(tag), createTextNode: text => node('#text', text)
         },
         URL, renderMathInElement: (_, options) => {
@@ -63,11 +64,12 @@ test('three reports preserve original awards, complete component explanations an
         assert.match(html,/shared\/reports.css/);
         assert.doesNotMatch(html,/<img|<iframe|<embed/);
         vm.runInContext(renderer,context);
+        vm.runInContext(fs.readFileSync(path.join(root,'shared','report-format.js'),'utf8'),context);
         const all=descend(nodes.report);
         assert.equal(all.filter(n=>n.tag==='article').length,data.questions.length);
-        assert.equal(all.filter(n=>n.tag==='details').length,data.questions.length+1);
+        assert.equal(all.filter(n=>n.tag==='details').length,data.questions.length*2+2);
         assert.equal(all.filter(n=>n.tag==='img').length,[0,16,20][index]);
-        assert.ok(all.some(n=>n.id==='score' && text(n).startsWith(data.earned+'/'+data.points)));
+        assert.ok(all.some(n=>n.id==='score' && text(n).startsWith(data.earned+' / '+data.points)));
         assert.ok(all.some(n=>n.href===data.pdf));
         assert.ok(all.some(n=>n.className==='notes-card report-context' && text(n).includes(data.provenance)));
         assert.match(text(nodes.report),/Reviewed November/);

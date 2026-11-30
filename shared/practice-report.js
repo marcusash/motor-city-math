@@ -59,10 +59,10 @@
     }), 'meta'));
     root.append(header);
     var summary = element('section', undefined, 'summary-card');
-    summary.append(element('h2', 'Practice score'));
+    summary.append(element('span', 'Awarded total', 'score-label'));
     var score = element('div', String(earned), 'score-big');
     score.id = 'score';
-    score.append(element('span', '/' + possible + ' (' + (earned / possible * 100).toFixed(1) + '%)', 'denom'));
+    score.append(element('span', ' / ' + possible + ' \u00b7 ' + (earned / possible * 100).toFixed(1) + '%', 'denom'));
     summary.append(score);
     var actions = element('div', undefined, 'review-actions');
     var print = element('button', 'Print review');
@@ -74,6 +74,8 @@
     actions.append(pdf);
     summary.append(actions);
     root.append(summary);
+    var scores = element('details', undefined, 'scores-details');
+    scores.append(element('summary', 'Scores and details'));
     if (data.sections && data.sections.length) {
         var sectionIds = data.sections.flatMap(function (section) { return section.questionIds.map(String); });
         if (sectionIds.length !== ids.size || new Set(sectionIds).size !== ids.size ||
@@ -86,9 +88,9 @@
             card.append(element('div', sum(rows, 'earned') + '/' + sum(rows, 'points'), 'section-score'));
             sections.append(card);
         });
-        root.append(sections);
+        scores.append(sections);
     }
-    root.append(element('h2', 'Question summary'));
+    scores.append(element('h2', 'Question scores'));
     var tableWrap = element('div', undefined, 'table-wrap');
     tableWrap.setAttribute('role', 'region');
     tableWrap.setAttribute('aria-label', 'Question scores');
@@ -116,17 +118,20 @@
     });
     table.append(body);
     tableWrap.append(table);
-    root.append(tableWrap);
+    scores.append(tableWrap);
+    root.append(scores);
     data.questions.forEach(function (q) {
         var card = element('article', undefined, 'q-card ' + (q.earned === q.points ? 'correct' : q.earned ? 'partial' : 'incorrect'));
         card.id = 'question-' + q.id;
-        card.append(element('h2', 'Q' + q.id + ': ' + q.title));
-        card.append(element('p', q.earned + '/' + q.points, 'question-score'));
-        var assessment = card;
+        var questionHeader = element('div', undefined, 'question-heading');
+        questionHeader.append(element('h2', 'Q' + q.id + ' \u00b7 ' + q.title),
+            element('p', q.earned + ' / ' + q.points, 'question-score'));
+        card.append(questionHeader);
+        if (q.problem) card.append(element('p', q.problem, 'q-problem'));
+        var layout = element('div', undefined, 'question-layout');
+        var work = element('div', undefined, 'question-work');
+        work.append(element('h3', "Kai's original answer"));
         if (q.evidence && q.evidence.length) {
-            var layout = element('div', undefined, 'question-layout');
-            var work = element('div', undefined, 'question-work');
-            work.append(element('h3', "Kai's work"));
             q.evidence.forEach(function (source) {
                 var figure = element('figure');
                 var image = element('img', undefined, 'source-image');
@@ -134,7 +139,8 @@
                 image.alt = source.label + ', original submission page ' + source.page;
                 image.loading = 'eager';
                 var caption = element('figcaption');
-                var original = element('a', source.label + ' · Page ' + source.page);
+                caption.append(element('span', source.label + ' \u00b7 '));
+                var original = element('a', 'Source page ' + source.page + ' \u00b7 Full-resolution image (new tab)');
                 original.href = source.file;
                 original.target = '_blank';
                 original.rel = 'noopener';
@@ -142,19 +148,10 @@
                 figure.append(image, caption);
                 work.append(figure);
             });
-            assessment = element('div', undefined, 'question-assessment');
-            layout.append(work, assessment);
-            card.append(layout);
-        }
-        if (q.problem) assessment.append(element('p', q.problem, 'q-problem'));
-        if (q.answer) {
-            assessment.append(element('h3', 'Recorded work'));
-            assessment.append(element('p', q.answer));
-        }
-        assessment.append(element('h3', 'Worked answer'));
-        (Array.isArray(q.solution) ? q.solution : [q.solution]).forEach(function (line) {
-            if (line) assessment.append(element('p', line, 'answer-box'));
-        });
+        } else work.append(element('p', 'Original answer image unavailable', 'note evidence-unavailable'));
+        var assessment = element('div', undefined, 'question-assessment');
+        layout.append(work, assessment);
+        card.append(layout);
         if (q.corrections) {
             ['keep', 'change', 'check'].forEach(function (key) {
                 if (q.corrections[key]) {
@@ -165,9 +162,19 @@
                 }
             });
         } else if (q.result) assessment.append(element('p', q.result, 'coaching'));
+        var solution = element('details', undefined, 'worked-solution');
+        solution.append(element('summary', 'Worked solution'));
+        if (q.answer) {
+            solution.append(element('h3', 'Recorded work'));
+            solution.append(element('p', q.answer));
+        }
+        (Array.isArray(q.solution) ? q.solution : [q.solution]).forEach(function (line) {
+            if (line) solution.append(element('p', line, 'answer-box'));
+        });
+        assessment.append(solution);
         var details = element('details');
         details.open = false;
-        details.append(element('summary', 'Scoring and partial-credit explanation'));
+        details.append(element('summary', 'Detailed scoring'));
         var rubricWrap = element('div', undefined, 'table-wrap');
         rubricWrap.setAttribute('role', 'region');
         rubricWrap.setAttribute('aria-label', 'Question ' + q.id + ' scoring details');
@@ -216,15 +223,5 @@
     renderMathInElement(root, {
         delimiters: [{ left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }],
         throwOnError: true, trust: false
-    });
-    var collapsed;
-    window.addEventListener('beforeprint', function () {
-        if (collapsed !== undefined) return;
-        collapsed = Array.from(root.querySelectorAll('details')).filter(function (detail) { return !detail.open; });
-        collapsed.forEach(function (detail) { detail.open = true; });
-    });
-    window.addEventListener('afterprint', function () {
-        (collapsed || []).forEach(function (detail) { detail.open = false; });
-        collapsed = undefined;
     });
 }());

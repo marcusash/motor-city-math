@@ -57,8 +57,10 @@ Checks: `node tests/practice-grade-reports.test.cjs`,
 
 All graded-assessment screens use the shared report standard in
 `shared/reports.css` and `shared/report-format.js`: a concise title/date/score,
-neutral text, and question-by-question grading with matching original-answer
-evidence. Detailed scoring context stays in expandable notes. New practice reports
+neutral text, and flat question sections with matching original-answer evidence
+beside concise corrections. No colored sidebars, score tiles or nested decorative
+cards. Worked solutions, question-score indexes and detailed scoring stay in
+expandable notes; printing expands them in a single-column layout. New practice reports
 reuse `shared/practice-report.js`, with the same bundled KaTeX math renderer and
 fonts as practice tests. Do not create another report-specific visual template.
 

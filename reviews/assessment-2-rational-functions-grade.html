@@ -112,7 +112,7 @@ window.addEventListener('DOMContentLoaded', function () {
       row.append(element('td', question.id));
       const problem = element('td', question.problem);
       const details = element('details');
-      details.append(element('summary', 'Reference answer and teacher scoring'));
+      details.append(element('summary', 'Worked solution and scoring'));
       details.append(element('p', question.solution));
       const confirmed = question.earned !== null && question.points !== null;
       details.append(element('p', confirmed ? 'Teacher annotation: ' + question.earned + '/' + question.points + '. No matching rubric was provided; no deduction rationale is inferred.' : 'Teacher annotation is ambiguous. Excluded from subtotal; no score inferred.', 'note'));
@@ -120,12 +120,15 @@ window.addEventListener('DOMContentLoaded', function () {
       row.append(problem);
       const work = element('td', question.answer);
       const evidence = data.evidence[question.id];
+      if (evidence.page <= 2) {
+        work.append(element('p', 'Later correction; original teacher award retained.', 'evidence-warning'));
+      }
       const original = element('details', undefined, 'evidence');
       original.append(element('summary', 'Source notes'));
       original.append(element('p', 'Source page ' + evidence.page + '. ' + evidence.label + '.' +
         (evidence.page <= 2 ? ' This page includes later corrections; its teacher score is unchanged.' : ''), 'note'));
       const full = element('a', 'Page ' + evidence.page +
-        (evidence.page <= 2 ? ' \u00b7 Later corrections' : '') + ' \u00b7 Full-size image');
+        (evidence.page <= 2 ? ' \u00b7 Visible work after correction' : '') + ' \u00b7 Full-resolution image (new tab)');
       full.href = 'assets/assessment-2-rational-functions/' + evidence.file;
       full.target = '_blank';
       full.rel = 'noopener';
